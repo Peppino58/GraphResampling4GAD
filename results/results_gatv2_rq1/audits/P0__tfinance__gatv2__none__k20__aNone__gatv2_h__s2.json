@@ -1,0 +1,51 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 98,
+ "dataset": "tfinance",
+ "epochs_run": 150,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__tfinance__gatv2__none__k20__aNone__gatv2_h__s2",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 10,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 2,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "7658479ed8a989d9957a194fb038bea760ff9bcee9f5eae19f1623f3ccfb2ab3",
+  "train_mask": "68ac2e36e87eadc047038a33a686a3b0619c7b206bfdfcaf692e37388094bffa",
+  "val_mask": "1224dd3b0e0d11b99415bff6d2bc2a773c2ff4c9df7ed75e902930044abc05de"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 740, in run_graph_trial
+    return _run_graph_trial(spec, holder)
+  File "paper/final_run/runners.py", line 782, in _run_graph_trial
+    test_score = detector.train()
+  File "models/gadbench_baselines.py", line 174, in train
+    loss.backward()
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/function.py", line 307, in apply
+    return user_fn(self, *args)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 215, in backward
+    dX = gspmm(g_rev, "copy_lhs", "sum", dZ, None)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 1032, in gspmm
+    return GSpMM.apply(*args)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 165, in forward
+    out, (argX, argY) = _gspmm(gidx, op, reduce_op, X, Y)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/_sparse_ops.py", line 239, in _gspmm
+    _CAPI_DGLKernelSpMM(
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 241, in dgl._ffi._cy3.core.FuncCall
+dgl._ffi.base.DGLError: [18:22:39] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x711e12075864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x711e1207838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x711e11ef4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x711e1199c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x711e120b2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x711e119c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x711e120b629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x711e119b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x711e11a053c9]
+
+

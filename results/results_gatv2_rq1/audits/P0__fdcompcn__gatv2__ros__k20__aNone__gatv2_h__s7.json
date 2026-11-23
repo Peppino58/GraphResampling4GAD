@@ -1,0 +1,64 @@
+{
+ "alpha": null,
+ "arm": "ros",
+ "best_epoch": 29,
+ "dataset": "fdcompcn",
+ "epochs_run": 81,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__fdcompcn__gatv2__ros__k20__aNone__gatv2_h__s7",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 57,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "effective": "ros",
+  "fallback_reason": null,
+  "requested": "ros",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "ros",
+    "fallback_reason": null,
+    "requested": "ros",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 7,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "4685d675002f32d7dce87008c6cbf502176a1c9e5816b189f0506a1b3efd2922",
+  "train_mask": "154c06780ad828ddfd1d65c514310e3d2a59fd0034b91a2e87e76cce6cf28dfb",
+  "val_mask": "0e548f1874e8e743721df8145bb10114988b9df2f3ece07015d65e4a69e48eb2"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

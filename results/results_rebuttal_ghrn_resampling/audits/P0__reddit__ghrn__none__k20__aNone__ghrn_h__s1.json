@@ -1,0 +1,50 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 22,
+ "dataset": "reddit",
+ "epochs_run": 74,
+ "evaluation_scope": "test",
+ "graph_preprocessing": {
+  "del_ratio": 0.015,
+  "edges_deleted": 2520
+ },
+ "k_pos": 20,
+ "key": "P0__reddit__ghrn__none__k20__aNone__ghrn_h__s1",
+ "learner": "ghrn",
+ "lr": 0.01,
+ "model": "ghrn",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 64,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "ghrn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions) on the GHRN-pruned graph",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 1,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "dataset_default",
+ "split_hashes": {
+  "test_mask": "9293aba686c0aae7e52dc550d72a146f05c08a748307d4e5751e89b6ba53a3f3",
+  "train_mask": "061c683d45f2799c9105761f5dc28238da1665b1083861c74298e235141d17fc",
+  "val_mask": "92ebf27899b16e5ee995bd1be7c82d27741315266a4e3c0c212d569f38007cbc"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

@@ -1,0 +1,28 @@
+key,order,protocol,dataset,learner,arm,seed,error
+P0__amazon-photo_dn3407__xgb_graph__none__k20__aNone__phi__s0,rb_inject_recipe,P0,amazon-photo_dn3407,xgb_graph,none,0,XGBoostError: parallel_for failed: cudaErrorMemoryAllocation: out of memory
+P0__amazon-photo_dn3407__xgb_graph__ros__k20__aNone__phi__s0,rb_inject_recipe,P0,amazon-photo_dn3407,xgb_graph,ros,0,"XGBoostError: [12:25:38] ../src/c_api/../data/../common/common.h:46: ../src/c_api/../data/../common/device_helpers.cuh: 154: cudaErrorMemoryAllocation: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4502c3) [0x7b1a2de502c3]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x455113) [0x7b1a2de55113]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4554de) [0x7b1a2de554de]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x48ffe9) [0x7b1a2de8ffe9]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a85f6) [0x7b1a2dea85f6]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a92b9) [0x7b1a2dea92b9]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a9503) [0x7b1a2dea9503]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2df951) [0x7b1a2dcdf951]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ec087) [0x7b1a2dcec087]
+
+"
+P0__amazon-photo_dn3407__xgb_graph__rose__k20__aNone__phi__s0,rb_inject_recipe,P0,amazon-photo_dn3407,xgb_graph,rose,0,"XGBoostError: [12:25:38] ../src/c_api/../data/../common/common.h:46: ../src/c_api/../data/../common/device_helpers.cuh: 154: cudaErrorMemoryAllocation: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4502c3) [0x776878a502c3]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x455113) [0x776878a55113]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4554de) [0x776878a554de]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x48ffe9) [0x776878a8ffe9]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a85f6) [0x776878aa85f6]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a92b9) [0x776878aa92b9]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a9503) [0x776878aa9503]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2df951) [0x7768788df951]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ec087) [0x7768788ec087]
+
+"

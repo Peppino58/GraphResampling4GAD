@@ -1,0 +1,102 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 4,
+ "dataset": "pubmed",
+ "epochs_run": 56,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__pubmed__gatv2__adasyn_h__k20__aNone__gatv2_h__s4",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 500,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "effective": "smote",
+  "fallback_reason": "no_majority_neighbours",
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 5
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 6
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 8
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 9
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 4,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "84de9c714daf587cd7ba64b651e091254c3fc87873017f8a37ba796a9c68c1cb",
+  "train_mask": "247498ab3477f54f4dbde0094e6d1db7864fa20a6b2c4472fd5a244021b616dd",
+  "val_mask": "68c49c137723ba3f3f75c5b836af2609b817843dcfbc0e40a4947d85e5e1f541"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

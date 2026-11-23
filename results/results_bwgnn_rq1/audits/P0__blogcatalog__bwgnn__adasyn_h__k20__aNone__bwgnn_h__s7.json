@@ -1,0 +1,106 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 1,
+ "dataset": "blogcatalog",
+ "epochs_run": 53,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__blogcatalog__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s7",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 8189,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "effective": "adasyn",
+  "fallback_reason": null,
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 1
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 2
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 3
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 4
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 5
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 7,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "c256c6a45fcebf68fb22b523c1efa6c9a51603836a39727ab1ef14e59e0f6917",
+  "train_mask": "e9b7e3908539f0a1be0dee4ddacc96a20a426e0164396545b6f39e8d0aa99757",
+  "val_mask": "ef0aa3eaf2b92e8f72f1f27f59fc532d18462ffd9853e1200cf3fc6ec518d182"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

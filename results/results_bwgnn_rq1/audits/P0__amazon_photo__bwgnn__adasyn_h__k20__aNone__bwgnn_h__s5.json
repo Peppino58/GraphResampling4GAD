@@ -1,0 +1,155 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 9,
+ "dataset": "amazon_photo",
+ "epochs_run": 61,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__amazon_photo__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s5",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 745,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "count_adjustment": "trim_or_repeat_to_exact_target",
+  "effective": "adasyn",
+  "fallback_reason": null,
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 10
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 11
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 21
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 22
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 23
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 24
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 26
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 27
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 29
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 56
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 5,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "a07e164017cd2cdcbeeb9ec1e35d23e5c8ec1d8daf99bb5e921b276bfaa857d8",
+  "train_mask": "f15af0ca5f2b0616eac647b87c3341ac27e9ebddb605a48f88b88e4c67449bf9",
+  "val_mask": "e236e22802796917f76567a21f3d88d9866528590ec4c9b93eed2ea35182fe77"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

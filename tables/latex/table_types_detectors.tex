@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{ROSE by injected anomaly type, all detectors} (\Scarce{20}, eight injected benchmarks with type labels). Each type is scored against all normal test nodes. Ref.: AUPRC $\times100$ of the reference (class weighting; unweighted for the in-context models). $\Delta$: ROSE minus reference, 95\% interval, datasets improved. ROSE $-$ ROS: the same contrast against duplication, which isolates the noise.}
+\label{tab:app-types-detectors}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrllrll}\toprule
+& \multicolumn{3}{c}{Attribute swaps (contextual)} & \multicolumn{3}{c}{Cliques (structural)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Detector & Ref. & $\Delta$ & ROSE $-$ ROS & Ref. & $\Delta$ & ROSE $-$ ROS\\\midrule
+TFM4GAD & $22.3$ & $\mathbf{+2.64}$ $[+0.67,+5.01]$ (8/8) & $+2.08$ $[-2.33,+6.43]$ & $34.7$ & $\mathbf{-2.81}$ $[-6.03,-0.13]$ (1/8) & $\mathbf{-4.71}$ $[-9.29,-0.85]$\\
+TabPFN on $\Phi$ & $11.3$ & $\mathbf{+3.60}$ $[+1.25,+6.42]$ (8/8) & $\mathbf{+6.38}$ $[+1.35,+12.45]$ & $39.3$ & $+0.25$ $[-1.30,+1.84]$ (4/8) & $-1.02$ $[-4.04,+1.52]$\\
+\textsc{RFGraph}, tuned & $11.5$ & $\mathbf{+5.36}$ $[+0.88,+10.86]$ (5/8) & $\mathbf{+5.26}$ $[+1.26,+10.00]$ & $38.9$ & $-2.10$ $[-6.45,+2.68]$ (2/8) & $-2.72$ $[-6.57,+1.34]$\\
+\textsc{XGBGraph}, tuned & $10.5$ & $\mathbf{+3.96}$ $[+0.65,+8.24]$ (7/8) & $\mathbf{+3.22}$ $[+0.57,+6.73]$ & $32.6$ & $+0.69$ $[-2.47,+4.38]$ (4/8) & $-0.03$ $[-3.48,+2.86]$\\
+\textsc{RFGraph}, default & $5.2$ & $\mathbf{+10.77}$ $[+3.18,+19.65]$ (7/8) & $\mathbf{+10.68}$ $[+3.08,+19.59]$ & $39.9$ & $-3.54$ $[-8.96,+1.14]$ (3/8) & $-3.07$ $[-10.17,+2.93]$\\
+\textsc{XGBGraph}, default & $6.4$ & $\mathbf{+5.64}$ $[+1.53,+10.81]$ (8/8) & $\mathbf{+5.75}$ $[+1.59,+10.93]$ & $29.2$ & $+3.89$ $[-1.73,+9.59]$ (5/8) & $+4.68$ $[-1.15,+10.63]$\\
+SpaceGNN & $13.7$ & $+0.71$ $[-0.41,+1.89]$ (7/8) & $+0.27$ $[-0.78,+1.36]$ & $11.5$ & $+0.36$ $[-0.72,+1.70]$ (4/8) & $-0.68$ $[-2.80,+0.79]$\\
+GHRN & $34.7$ & $-0.02$ $[-1.35,+1.19]$ (4/8) & $+0.63$ $[-1.01,+2.72]$ & $4.3$ & $+0.14$ $[-0.15,+0.56]$ (3/8) & $+0.01$ $[-0.21,+0.40]$\\
+BWGNN & $35.3$ & $+0.11$ $[-1.38,+1.67]$ (4/8) & $+0.10$ $[-1.05,+1.21]$ & $4.6$ & $-0.04$ $[-0.46,+0.49]$ (2/8) & $-0.03$ $[-0.27,+0.23]$\\
+GATv2 & $20.8$ & $-0.20$ $[-2.30,+1.88]$ (6/8) & $+0.71$ $[-1.26,+2.73]$ & $8.8$ & $-0.39$ $[-1.47,+0.76]$ (3/8) & $-0.28$ $[-1.16,+0.60]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

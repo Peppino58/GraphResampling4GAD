@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 624, in run_row_trial
+    return _run_row_trial(spec)
+  File "paper/final_run/runners.py", line 662, in _run_row_trial
+    model.fit(Xa, ya, sample_weight=weights)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/sklearn.py", line 1471, in fit
+    train_dmatrix, evals = _wrap_evaluation_matrices(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/sklearn.py", line 448, in _wrap_evaluation_matrices
+    train_dmatrix = create_dmatrix(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/sklearn.py", line 903, in _create_dmatrix
+    return QuantileDMatrix(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 1386, in __init__
+    self._init(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 1445, in _init
+    it.reraise()
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 488, in reraise
+    raise exc  # pylint: disable=raising-bad-type
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 469, in _handle_exception
+    return fn()
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 534, in <lambda>
+    return self._handle_exception(lambda: self.next(input_data), 0)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/data.py", line 1185, in next
+    input_data(**self.kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 528, in input_data
+    self.proxy.set_info(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 819, in set_info
+    self.set_label(label)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 950, in set_label
+    dispatch_meta_backend(self, label, 'label', 'float')
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/data.py", line 1127, in dispatch_meta_backend
+    _meta_from_numpy(data, name, dtype, handle)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/data.py", line 1050, in _meta_from_numpy
+    _check_call(_LIB.XGDMatrixSetInfoFromInterface(handle, c_str(field), interface_str))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [15:34:51] ../src/data/array_interface.cu:37: Check failed: err == cudaGetLastError() (0 vs. 2) : 
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4cb713) [0x76dff38cb713]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4cb9a1) [0x76dff38cb9a1]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2195ed) [0x76dff36195ed]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(XGDMatrixSetInfoFromInterface+0xad) [0x76dff353aeed]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(+0xa052) [0x76e38bebf052]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(+0x8925) [0x76e38bebd925]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(ffi_call+0xde) [0x76e38bebe06e]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x8c7b) [0x76e38becec7b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x8565) [0x76e38bece565]
+
+

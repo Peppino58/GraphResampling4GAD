@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 624, in run_row_trial
+    return _run_row_trial(spec)
+  File "paper/final_run/runners.py", line 636, in _run_row_trial
+    phi = _representation(spec)
+  File "paper/final_run/runners.py", line 450, in _representation
+    return _memo("emb", embedding_path(spec), lambda p: np.load(p, mmap_mode="r"))
+  File "paper/final_run/runners.py", line 434, in _memo
+    _MEMO[key] = loader(path)
+  File "paper/final_run/runners.py", line 450, in <lambda>
+    return _memo("emb", embedding_path(spec), lambda p: np.load(p, mmap_mode="r"))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: 'paper/final_run/cache/embeddings/bwgnn_frozen__yelp__limited__k20__n80__s8.npy'

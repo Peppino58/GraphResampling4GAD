@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 546, in run_graph_trial
+    return _run_graph_trial(spec, holder)
+  File "paper/final_run/runners.py", line 561, in _run_graph_trial
+    holder["data"] = Dataset(spec.ds_file)
+  File "utils.py", line 31, in __init__
+    graph = load_graphs(prefix + name)[0][0]
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/data/graph_serialize.py", line 186, in load_graphs
+    check_local_file_exists(filename)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/data/graph_serialize.py", line 40, in check_local_file_exists
+    raise DGLError("File {} does not exist.".format(filename))
+dgl._ffi.base.DGLError: File datasets/amazon does not exist.

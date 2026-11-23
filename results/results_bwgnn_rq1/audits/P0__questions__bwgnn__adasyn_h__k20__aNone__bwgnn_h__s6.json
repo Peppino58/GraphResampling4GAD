@@ -1,0 +1,193 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 23,
+ "dataset": "questions",
+ "epochs_run": 75,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__questions__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s6",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 301,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "count_adjustment": "trim_or_repeat_to_exact_target",
+  "effective": "adasyn",
+  "fallback_reason": null,
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 10
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 11
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 13
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 17
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 18
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 19
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 20
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 21
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 22
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 26
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 30
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 31
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 50
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 52
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 6,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "2b0300803a38faf78a544137471a3e4b24ee4682898b241534add007fb51b700",
+  "train_mask": "ed82934adde826aa347b02aaa91dbafef99bffca4fa71bb135e1166778b32bb0",
+  "val_mask": "0a48c0a1bdea2305efcd3ddfa33c8f22f9f4e853df91049bf247bb3d898e6431"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

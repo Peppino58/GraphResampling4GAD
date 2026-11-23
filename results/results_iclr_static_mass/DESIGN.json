@@ -1,0 +1,137 @@
+{
+  "orders": [
+    {
+      "name": "iclr_static_mass",
+      "priority": 1,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "xgb_graph",
+          "arm": "iclr_rose_added_mass"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "iclr_rose_added_mass"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": ""
+    }
+  ],
+  "mass": "P0: ordinary ROSE 80/80 versus full source weights 320/80, positive/negative",
+  "code_sha256": {
+    "paper/final_run/run_iclr_static_mass.py": "5555f23baac3fdc194b67eac9bb45a68a5791ce2c841253f0dfdc5db0504b451",
+    "paper/final_run/run_rose_ablation.py": "6bfe6a8474f5439e6115f81dcf96a5c9a745e9207e37e3c3ab7e6895219ed5f4",
+    "paper/final_run/run_static_ablation.py": "9c5f76ed27bd938b4489ece37a866d3962cc455dc4a435e993a2674a37028117",
+    "paper/final_run/runners.py": "7ff3f3d8d40d62254cc47b0456defa340fa5aeafae2db00d2efcfa22bfd0f9a3",
+    "paper/final_run/launcher.py": "c6cbd7a6b80227ca869788f46b1da0c32ee17f81a891cb53185a913206580616",
+    "samplers/smote.py": "1360fdfce6c8db110b9048817c5e8c0d669d94d7c9815c1d52b11c059b654fef"
+  },
+  "learner_params": {
+    "xgb_graph": {
+      "objective": "'binary:logistic'",
+      "use_label_encoder": "None",
+      "base_score": "None",
+      "booster": "None",
+      "callbacks": "None",
+      "colsample_bylevel": "None",
+      "colsample_bynode": "None",
+      "colsample_bytree": "None",
+      "early_stopping_rounds": "None",
+      "enable_categorical": "False",
+      "eval_metric": "sklearn.metrics._ranking.average_precision_score",
+      "feature_types": "None",
+      "gamma": "None",
+      "gpu_id": "None",
+      "grow_policy": "None",
+      "importance_type": "None",
+      "interaction_constraints": "None",
+      "learning_rate": "None",
+      "max_bin": "None",
+      "max_cat_threshold": "None",
+      "max_cat_to_onehot": "None",
+      "max_delta_step": "None",
+      "max_depth": "None",
+      "max_leaves": "None",
+      "min_child_weight": "None",
+      "missing": "nan",
+      "monotone_constraints": "None",
+      "n_estimators": "100",
+      "n_jobs": "4",
+      "num_parallel_tree": "None",
+      "predictor": "None",
+      "random_state": "3407",
+      "reg_alpha": "None",
+      "reg_lambda": "None",
+      "sampling_method": "None",
+      "scale_pos_weight": "None",
+      "subsample": "None",
+      "tree_method": "'gpu_hist'",
+      "validate_parameters": "None",
+      "verbosity": "0"
+    },
+    "rf_graph": {
+      "bootstrap": "True",
+      "ccp_alpha": "0.0",
+      "class_weight": "None",
+      "criterion": "'gini'",
+      "max_depth": "None",
+      "max_features": "'sqrt'",
+      "max_leaf_nodes": "None",
+      "max_samples": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "n_estimators": "100",
+      "n_jobs": "4",
+      "oob_score": "False",
+      "random_state": "3407",
+      "verbose": "0",
+      "warm_start": "False"
+    }
+  }
+}

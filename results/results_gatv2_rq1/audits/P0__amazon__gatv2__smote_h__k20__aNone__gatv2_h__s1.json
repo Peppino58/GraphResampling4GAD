@@ -1,0 +1,64 @@
+{
+ "alpha": null,
+ "arm": "smote_h",
+ "best_epoch": 17,
+ "dataset": "amazon",
+ "epochs_run": 69,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__amazon__gatv2__smote_h__k20__aNone__gatv2_h__s1",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 25,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "effective": "smote",
+  "fallback_reason": null,
+  "requested": "smote",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": null,
+    "requested": "smote",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 1,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "b0838e7bba796979e4a4f68e9c42923bb8abc4c3f68f3400e70b5fecc75c06e0",
+  "train_mask": "7c8a76156d090c6982a7d084fbc64a5e8a883f93173bc4f0f0f0814b1229652b",
+  "val_mask": "b93a1c14de63a695a9fd98786312e065e22bf7c143842b4f73173eaa783774ae"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

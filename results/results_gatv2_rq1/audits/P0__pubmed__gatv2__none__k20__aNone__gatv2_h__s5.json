@@ -1,0 +1,51 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 26,
+ "dataset": "pubmed",
+ "epochs_run": 78,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__pubmed__gatv2__none__k20__aNone__gatv2_h__s5",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 500,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 5,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "ca1d870b48a6e28ac9cf4847585ff720b41cdc731023682359b36d192d209598",
+  "train_mask": "5bd9e836cf959c875262ec3203a7ad4b7345671b5e4ca31bb8adbee0083fd219",
+  "val_mask": "45c07bfe05f0b0701bf470f442027b40b80d85d81c9f8193225d3622ccfa1d66"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

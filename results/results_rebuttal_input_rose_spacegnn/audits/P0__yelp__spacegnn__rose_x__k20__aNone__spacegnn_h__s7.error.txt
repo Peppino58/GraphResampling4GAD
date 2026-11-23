@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 278, in run_trial
+    return run_spacegnn_trial(spec, data, sp, started)
+  File "paper/final_run/run_bwgnn_rq1.py", line 134, in run_spacegnn_trial
+    chunks = det._eval_chunks()
+  File "models/spacegnn.py", line 364, in _eval_chunks
+    cum = self.graph.in_degrees().cumsum(0)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 3673, in in_degrees
+    deg = self._graph.in_degrees(etid, v_tensor)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph_index.py", line 720, in in_degrees
+    _CAPI_DGLHeteroInDegrees(self, int(etype), F.to_dgl_nd(v))
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 227, in dgl._ffi._cy3.core.FuncCall
+  File "dgl/_ffi/_cython/./function.pxi", line 217, in dgl._ffi._cy3.core.FuncCall3
+dgl._ffi.base.DGLError: [23:09:25] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x739649e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x739649e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x739649cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x73964979c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x6b) [0x739649eb284b]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x7396497c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x739649eb629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x7396497b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x7396498053c9]
+
+

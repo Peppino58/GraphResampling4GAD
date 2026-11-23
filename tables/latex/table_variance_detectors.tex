@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Sources of organic AUPRC variation, all detectors.} Mean within-dataset shares (\%) across ten splits and the strategies available for each detector among its reference, unweighted training, ROS, ROSE and SMOTE (\Scarce{20}, eight organic datasets). In AUPRC points: standard deviation over splits of the strategy-averaged score, and range of the split-averaged score over strategies, both averaged over datasets.}
+\label{tab:app-variance-detectors}
+\begin{tabular}{lrrrrr}\toprule
+& & \multicolumn{2}{c}{Share (\%)} & \multicolumn{2}{c}{AUPRC points}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Detector & Strategies & Split & Strategy & SD over splits & Range over strategies\\\midrule
+TFM4GAD & 3 & 79 & 10 & 2.8 & 2.0\\
+TabPFN on $\Phi$ & 4 & 73 & 12 & 2.6 & 2.7\\
+\textsc{RFGraph}, tuned & 5 & 59 & 9 & 2.5 & 2.4\\
+\textsc{XGBGraph}, tuned & 5 & 64 & 7 & 2.7 & 2.1\\
+\textsc{RFGraph}, default & 5 & 67 & 16 & 2.8 & 3.2\\
+\textsc{XGBGraph}, default & 5 & 74 & 6 & 2.9 & 2.1\\
+SpaceGNN & 5 & 79 & 3 & 2.2 & 1.1\\
+GHRN & 5 & 53 & 11 & 3.1 & 4.0\\
+BWGNN & 5 & 58 & 9 & 3.2 & 3.5\\
+GATv2 & 5 & 60 & 3 & 3.8 & 1.9\\
+\bottomrule\end{tabular}
+\end{table}

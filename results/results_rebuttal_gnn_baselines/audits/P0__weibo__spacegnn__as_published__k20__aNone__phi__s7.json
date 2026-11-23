@@ -1,0 +1,89 @@
+{
+ "alpha": null,
+ "arm": "as_published",
+ "dataset": "weibo",
+ "detector": "SpaceGNNDetector",
+ "detector_audit": {
+  "best_epoch": 4,
+  "config_source": "upstream name.py PARAMETERS['weibo'] over main.py argparse defaults",
+  "curvature_init": {
+   "cneg": [
+    -0.0914202481508255,
+    -0.08531517535448074,
+    -0.08273052424192429,
+    -0.08369340747594833,
+    -0.0859619602560997,
+    -0.11132162809371948
+   ],
+   "cpos": [
+    0.10866539180278778,
+    0.12762881815433502,
+    0.09587106108665466,
+    0.12441433221101761,
+    0.08417820185422897,
+    0.09502963721752167
+   ]
+  },
+  "deviations": [
+   "splits: launcher P0 masks instead of datasets/main.py 50/50 stratified draw",
+   "selection: val AUPRC every epoch (ValidationSelector) instead of val AUROC + macro-F1 at a val-tuned threshold every test_epoch=25 epochs (= last epoch); upstream's val call swaps alpha/beta, here val and test share one scoring",
+   "epoch budget: upstream nepoch=25, engine epochs/patience not applied; 100 P0 train nodes / batch 50 = 2 steps per epoch (upstream: 50 nodes, 1 step)",
+   "evaluation chunked by in-edge budget instead of 50 / 100000-node batches (memory only, eval forward is row-independent up to float rounding)",
+   "device: engine device (upstream code runs on CPU)",
+   "block = to_block(in_subgraph): the sampler's block, deterministic edge order",
+   "RNG: curvature init and batch shuffling from a Generator seeded with train_config['seed']; no global deterministic/cudnn flags",
+   "datasets outside name.py PARAMETERS: declared transfer default"
+  ],
+  "epochs_run": 25,
+  "license": "none shipped upstream",
+  "resolved_config": {
+   "alpha": 0.5,
+   "batch_size": 50,
+   "beta": 1,
+   "drop_rate": 0,
+   "hid_dim": 128,
+   "layer_num": 6,
+   "lr": 0.001,
+   "nepoch": 25,
+   "stdneg": 0.011343642441124013,
+   "stdpos": 0.018474337369372325,
+   "test_epoch": 25
+  },
+  "selection": "val AUPRC, first maximum, every epoch",
+  "upstream": "github.com/xydong127/SpaceGNN@921c03ff879b239dab9b319b296fef3bc3bda2d2",
+  "wall_time": 29.4
+ },
+ "evaluation_scope": "test",
+ "fit_time": 29.402153253555298,
+ "k_pos": 20,
+ "key": "P0__weibo__spacegnn__as_published__k20__aNone__phi__s7",
+ "lane": "graph",
+ "learner": "spacegnn",
+ "model_config": {
+  "alpha": 0.5,
+  "batch_size": 50,
+  "beta": 1,
+  "config_source": "upstream name.py PARAMETERS['weibo'] over main.py argparse defaults",
+  "drop_rate": 0,
+  "hid_dim": 128,
+  "in_feats": 400,
+  "layer_num": 6,
+  "lr": 0.001,
+  "nepoch": 25,
+  "random_state": 3477,
+  "stdneg": 0.011343642441124013,
+  "stdpos": 0.018474337369372325,
+  "test_epoch": 25
+ },
+ "n_neg": 80,
+ "order": "rb_gnn_baselines",
+ "pos_weight": "repo_default",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "phi",
+ "save_predictions": true,
+ "seed": 7,
+ "seed_value": 3477,
+ "true_test_mask_hash": "sha256:f053ec3596297cc7"
+}

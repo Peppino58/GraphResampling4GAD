@@ -1,0 +1,285 @@
+{
+  "arms": {
+    "rose_control_none": "Original rows, unit weights",
+    "rose_class_weight": "Original rows, uniform positive class weight to parity",
+    "rose_matched_weight": "Original rows, exact 1 + multiplicity from ROSE's random source draws",
+    "rose_matched_ros": "Exact copies of the same sources (historical ROS)",
+    "rose_fixed_noise": "First ROSE perturbation of each source repeated for its later copies",
+    "rose_full": "Independent perturbations at every copy (historical ROSE, shrinkage=1)"
+  },
+  "contrasts": [
+    [
+      "rose_class_weight",
+      "rose_control_none",
+      "class_mass"
+    ],
+    [
+      "rose_matched_weight",
+      "rose_class_weight",
+      "random_allocation"
+    ],
+    [
+      "rose_matched_ros",
+      "rose_matched_weight",
+      "physical_duplication"
+    ],
+    [
+      "rose_fixed_noise",
+      "rose_matched_ros",
+      "fixed_perturbation"
+    ],
+    [
+      "rose_full",
+      "rose_fixed_noise",
+      "perturbation_diversity"
+    ],
+    [
+      "rose_full",
+      "rose_matched_ros",
+      "total_perturbation"
+    ],
+    [
+      "rose_full",
+      "rose_class_weight",
+      "full_vs_class_weight"
+    ],
+    [
+      "rose_full",
+      "rose_control_none",
+      "full_vs_none"
+    ]
+  ],
+  "orders": [
+    {
+      "name": "rose_mechanisms_xgb_graph",
+      "priority": 1,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_control_none"
+        },
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_class_weight"
+        },
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_matched_weight"
+        },
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_matched_ros"
+        },
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_fixed_noise"
+        },
+        {
+          "learner": "xgb_graph",
+          "arm": "rose_full"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": "Mass, random allocation, physical copies, perturbation and diversity; no tuning"
+    },
+    {
+      "name": "rose_mechanisms_rf_graph",
+      "priority": 2,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "rf_graph",
+          "arm": "rose_control_none"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "rose_class_weight"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "rose_matched_weight"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "rose_matched_ros"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "rose_fixed_noise"
+        },
+        {
+          "learner": "rf_graph",
+          "arm": "rose_full"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": "Mass, random allocation, physical copies, perturbation and diversity; no tuning"
+    }
+  ],
+  "learner_params": {
+    "xgb_graph": {
+      "objective": "'binary:logistic'",
+      "use_label_encoder": "None",
+      "base_score": "None",
+      "booster": "None",
+      "callbacks": "None",
+      "colsample_bylevel": "None",
+      "colsample_bynode": "None",
+      "colsample_bytree": "None",
+      "early_stopping_rounds": "None",
+      "enable_categorical": "False",
+      "eval_metric": "sklearn.metrics._ranking.average_precision_score",
+      "feature_types": "None",
+      "gamma": "None",
+      "gpu_id": "None",
+      "grow_policy": "None",
+      "importance_type": "None",
+      "interaction_constraints": "None",
+      "learning_rate": "None",
+      "max_bin": "None",
+      "max_cat_threshold": "None",
+      "max_cat_to_onehot": "None",
+      "max_delta_step": "None",
+      "max_depth": "None",
+      "max_leaves": "None",
+      "min_child_weight": "None",
+      "missing": "nan",
+      "monotone_constraints": "None",
+      "n_estimators": "100",
+      "n_jobs": "4",
+      "num_parallel_tree": "None",
+      "predictor": "None",
+      "random_state": "3407",
+      "reg_alpha": "None",
+      "reg_lambda": "None",
+      "sampling_method": "None",
+      "scale_pos_weight": "None",
+      "subsample": "None",
+      "tree_method": "'gpu_hist'",
+      "validate_parameters": "None",
+      "verbosity": "0"
+    },
+    "rf_graph": {
+      "bootstrap": "True",
+      "ccp_alpha": "0.0",
+      "class_weight": "None",
+      "criterion": "'gini'",
+      "max_depth": "None",
+      "max_features": "'sqrt'",
+      "max_leaf_nodes": "None",
+      "max_samples": "None",
+      "min_impurity_decrease": "0.0",
+      "min_samples_leaf": "1",
+      "min_samples_split": "2",
+      "min_weight_fraction_leaf": "0.0",
+      "monotonic_cst": "None",
+      "n_estimators": "100",
+      "n_jobs": "4",
+      "oob_score": "False",
+      "random_state": "3407",
+      "verbose": "0",
+      "warm_start": "False"
+    }
+  },
+  "environment": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "xgboost": "1.7.6",
+    "sklearn": "1.7.2",
+    "imblearn": "0.14.2"
+  },
+  "sampler_source_sha256": "c00406a9fc4a095c6461cb968d0faaac8212ab7e95e96bdbdfb494317ac1705e",
+  "code_sha256": {
+    "paper/final_run/run_rose_ablation.py": "6bfe6a8474f5439e6115f81dcf96a5c9a745e9207e37e3c3ab7e6895219ed5f4",
+    "paper/final_run/run_static_ablation.py": "9c5f76ed27bd938b4489ece37a866d3962cc455dc4a435e993a2674a37028117",
+    "paper/final_run/runners.py": "7ff3f3d8d40d62254cc47b0456defa340fa5aeafae2db00d2efcfa22bfd0f9a3",
+    "paper/final_run/launcher.py": "c6cbd7a6b80227ca869788f46b1da0c32ee17f81a891cb53185a913206580616",
+    "paper/final_run/order_launcher.py": "e5763ff3da911408ee1a2664b0fb29707ac240152bd22b98b5cb33ec81d5f54a",
+    "samplers/smote.py": "1360fdfce6c8db110b9048817c5e8c0d669d94d7c9815c1d52b11c059b654fef"
+  }
+}

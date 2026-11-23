@@ -1,0 +1,123 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 5,
+ "dataset": "flickr",
+ "epochs_run": 57,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__flickr__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s9",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 12047,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "effective": "adasyn",
+  "fallback_reason": null,
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 1
+  },
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 2
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 3
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 7
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 9
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 10
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 11
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 9,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "3269f7b563b37433b88c7e6941512cfcc643259c01cb2eea6418f3af859388fb",
+  "train_mask": "28b515d8410e951cb232df1ba77ab1ee4e37c8f3160ab8e9abf12975a81c145d",
+  "val_mask": "993ed3bf5538d3546f46e6aae5aa99dc76f3a9aeb28af8b6ab89b2ed352d2e94"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 25,
+ "class_weight_pos": null,
+ "config_source": "declared transfer default: main.py argparse defaults (lr, layer_num, drop_rate, alpha, beta, nepoch, hid_dim, batch_size), curvature std = 0.015, the midpoint of name.py's uniform(0.01, 0.02) draws; upstream ships no values for this dataset (main.py leaves stdneg/stdpos undefined)",
+ "curvature_init": {
+  "cneg": [
+   -0.09179402887821198,
+   -0.10211212933063507,
+   -0.08807528018951416
+  ],
+  "cpos": [
+   0.08496694266796112,
+   0.08875472098588943,
+   0.1049041748046875
+  ]
+ },
+ "dataset": "blogcatalog",
+ "epochs_run": 25,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__blogcatalog__spacegnn__none__k20__aNone__spacegnn_h__s6",
+ "learner": "spacegnn",
+ "model": "spacegnn",
+ "n_neg": 80,
+ "order": "spacegnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "spacegnn_h",
+ "resampling": "per 50-node batch, each tower pre-out_linear H, shared seed",
+ "resolved_config": {
+  "alpha": 0.5,
+  "batch_size": 50,
+  "beta": 0.5,
+  "config_source": "declared transfer default: main.py argparse defaults (lr, layer_num, drop_rate, alpha, beta, nepoch, hid_dim, batch_size), curvature std = 0.015, the midpoint of name.py's uniform(0.01, 0.02) draws; upstream ships no values for this dataset (main.py leaves stdneg/stdpos undefined)",
+  "drop_rate": 0.05,
+  "hid_dim": 128,
+  "layer_num": 3,
+  "lr": 0.001,
+  "nepoch": 25,
+  "stdneg": 0.015,
+  "stdpos": 0.015,
+  "test_epoch": 25
+ },
+ "rows_added_per_tower_batch": [],
+ "save_predictions": true,
+ "seed": 6,
+ "selection": "validation AUPRC only, every epoch"
+}

@@ -1,0 +1,63 @@
+{
+ "alpha": null,
+ "arm": "ros",
+ "best_epoch": 6,
+ "dataset": "pubmed",
+ "epochs_run": 58,
+ "evaluation_scope": "test",
+ "graph_preprocessing": {
+  "del_ratio": 0.015,
+  "edges_deleted": 1688
+ },
+ "k_pos": 20,
+ "key": "P0__pubmed__ghrn__ros__k20__aNone__ghrn_h__s6",
+ "learner": "ghrn",
+ "lr": 0.01,
+ "model": "ghrn",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 500,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "ghrn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions) on the GHRN-pruned graph",
+ "resampling": {
+  "effective": "ros",
+  "fallback_reason": null,
+  "requested": "ros",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "ros",
+    "fallback_reason": null,
+    "requested": "ros",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 6,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "dataset_default",
+ "split_hashes": {
+  "test_mask": "4b0cb6bd8eb78e31a7648d488a38a82c05a61c9d6348645a73101294e365957c",
+  "train_mask": "2daebb9591274e459b64e292291a624d56c87b24c1e6691866f6699c017e1fb8",
+  "val_mask": "1d718ec27da5ae41ecb94d12f352e08ba1ef9ca2369b25dcf5ad58ef19613aa8"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Tuning the tree detectors and ROSE} (\Scarce{20}, paired differences in AUPRC points, 95\% interval). CW: class weighting.}
+\label{tab:app-tuning-effect}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllll}\toprule
+Detector & Contrast & Organic (8) & Injected (9) & All 17\\\midrule
+\textsc{XGBGraph} & Tuned CW $-$ default CW & $\mathbf{+1.79}$ $[+0.16,+3.65]$ & $\mathbf{+4.31}$ $[+2.52,+6.14]$ & $\mathbf{+3.13}$ $[+1.77,+4.56]$\\
+ & ROSE $-$ CW, default & $+0.94$ $[-0.33,+2.43]$ & $\mathbf{+5.22}$ $[+2.69,+7.44]$ & $\mathbf{+3.21}$ $[+1.49,+5.00]$\\
+ & ROSE $-$ CW, tuned & $+0.91$ $[-0.03,+1.90]$ & $\mathbf{+2.57}$ $[+0.38,+4.89]$ & $\mathbf{+1.79}$ $[+0.54,+3.20]$\\
+ & Change in ROSE $-$ CW after tuning & $-0.03$ $[-1.16,+0.95]$ & $\mathbf{-2.65}$ $[-4.89,-0.48]$ & $\mathbf{-1.42}$ $[-2.89,-0.09]$\\
+\addlinespace[3pt]
+\textsc{RFGraph} & Tuned CW $-$ default CW & $+3.26$ $[-0.01,+7.41]$ & $\mathbf{+3.51}$ $[+0.89,+6.16]$ & $\mathbf{+3.39}$ $[+1.28,+5.79]$\\
+ & ROSE $-$ CW, default & $+0.99$ $[-1.08,+3.42]$ & $\mathbf{+4.40}$ $[+0.48,+8.53]$ & $\mathbf{+2.79}$ $[+0.42,+5.43]$\\
+ & ROSE $-$ CW, tuned & $-0.52$ $[-1.76,+0.65]$ & $+1.64$ $[-1.26,+4.69]$ & $+0.62$ $[-1.03,+2.46]$\\
+ & Change in ROSE $-$ CW after tuning & $-1.51$ $[-4.16,+0.55]$ & $-2.76$ $[-5.82,+0.41]$ & $\mathbf{-2.17}$ $[-4.27,-0.22]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

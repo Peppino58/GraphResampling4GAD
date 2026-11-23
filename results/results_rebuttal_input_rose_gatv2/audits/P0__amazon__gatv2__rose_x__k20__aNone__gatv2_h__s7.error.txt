@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 331, in run_trial
+    h = model.encode(graph)
+  File "models/gatv2_resampling.py", line 36, in encode
+    h = layer(graph, h).flatten(1)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/nn/pytorch/conv/gatv2conv.py", line 307, in forward
+    graph.apply_edges(fn.u_add_v("el", "er", "e"))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 4698, in apply_edges
+    edata = core.invoke_gsddmm(g, func)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/core.py", line 297, in invoke_gsddmm
+    z = op(graph, x, y)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/ops/sddmm.py", line 137, in func
+    return gsddmm(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/ops/sddmm.py", line 78, in gsddmm
+    return gsddmm_internal(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 1046, in gsddmm
+    return GSDDMM.apply(*args)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 446, in forward
+    out = _gsddmm(gidx, op, X, Y, lhs_target, rhs_target)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/_sparse_ops.py", line 552, in _gsddmm
+    out = F.empty(out_shp, dtype, ctx)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/tensor.py", line 284, in empty
+    return th.empty(shape, dtype=dtype, device=ctx)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 804.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.43 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.29 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 680.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 680.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 1.29 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 2.15 GiB memory in use. Of the allocated memory 225.16 MiB is allocated by PyTorch, and 1.01 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

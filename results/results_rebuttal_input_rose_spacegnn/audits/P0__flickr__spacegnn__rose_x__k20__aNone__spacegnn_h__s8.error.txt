@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 278, in run_trial
+    return run_spacegnn_trial(spec, data, sp, started)
+  File "paper/final_run/run_bwgnn_rq1.py", line 114, in run_spacegnn_trial
+    det = SpaceGNNDetector(train_config, {**config, 'config_source': source}, data)
+  File "models/spacegnn.py", line 350, in __init__
+    self.graph = prepare_graph(self.source_graph, cfg['layer_num'])
+  File "models/spacegnn.py", line 294, in prepare_graph
+    h = propogate(h, graph)
+  File "models/spacegnn.py", line 282, in propogate
+    graph.update_all(fn.copy_u('h', 'm'), fn.mean('m', 'h'))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 5112, in update_all
+    ndata = core.message_passing(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/core.py", line 398, in message_passing
+    ndata = invoke_gspmm(g, mfunc, rfunc)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/core.py", line 368, in invoke_gspmm
+    z = op(graph, x)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/ops/spmm.py", line 215, in func
+    return gspmm(g, "copy_lhs", reduce_op, x, None)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/ops/spmm.py", line 79, in gspmm
+    ret = gspmm_internal(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 1032, in gspmm
+    return GSpMM.apply(*args)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/backend/pytorch/sparse.py", line 165, in forward
+    out, (argX, argY) = _gspmm(gidx, op, reduce_op, X, Y)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/_sparse_ops.py", line 239, in _gspmm
+    _CAPI_DGLKernelSpMM(
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 241, in dgl._ffi._cy3.core.FuncCall
+dgl._ffi.base.DGLError: [23:35:40] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x739649e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x739649e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x739649cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x73964979c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x739649eb2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x7396497c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x739649eb629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x7396497b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x7396498053c9]
+
+

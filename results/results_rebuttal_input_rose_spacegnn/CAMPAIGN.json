@@ -1,0 +1,63 @@
+{
+  "learner": "spacegnn",
+  "datasets": [
+    "reddit",
+    "weibo",
+    "amazon",
+    "yelp",
+    "tfinance",
+    "tolokers",
+    "questions",
+    "fdcompcn",
+    "cora",
+    "citeseer",
+    "blogcatalog",
+    "flickr",
+    "acm",
+    "pubmed",
+    "amazon_photo",
+    "amazon_computers",
+    "coauthor_cs"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "arms": [
+    "none",
+    "weight_only",
+    "ros",
+    "rose",
+    "smote_h",
+    "adasyn_h",
+    "rose_x"
+  ],
+  "phases": [
+    [
+      "none",
+      "weight_only",
+      "ros",
+      "rose",
+      "smote_h",
+      "adasyn_h",
+      "rose_x"
+    ]
+  ],
+  "expected_fits": 1190,
+  "protocol": "P0: 20 positives, 80 negatives; existing shared masks",
+  "adaptive": "deferred: current R1/R2/R3 require boosting-specific mass and continuation",
+  "sources": {
+    "models/bwgnn_resampling.py": "23ab294115b2512c8b1e5c66acc2534347ba901d58224b80ab273da5a66cf89e",
+    "models/spacegnn.py": "759db358459142c56a567a6664e6f5b5510d1f995098bb09452311c6c142d86a",
+    "paper/final_run/run_bwgnn_rq1.py": "8a898bac4ebd933d10c2406401b456ff730dd8c199b4fd44b2742cbabf62a01e",
+    "paper/final_run/run_spacegnn_rq1.py": "d7374817d091364bc4e07235c8e1f601ee88293b8910c7328fa23a7a220084ea"
+  }
+}

@@ -1,0 +1,131 @@
+key,order,protocol,dataset,learner,arm,seed,error
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s1,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,1,"DGLError: [22:34:46] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x78ee92e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x78ee92e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x78ee92cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x78ee9279c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x97) [0x78ee92e9a307]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x78ee9279d98d]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x78ee92e5229e]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x78ee92e4164f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x78ee92d449ac]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s2,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,2,"DGLError: [22:34:46] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x78ee92e94e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x78ee92e9a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x78ee9279d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x78ee92eb2833]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::CSRMatrix dgl::aten::impl::COOToCSR<(DGLDeviceType)2, long>(dgl::aten::COOMatrix)+0xaf) [0x78ee92eb2dcf]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s3,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,3,"DGLError: [22:34:46] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x78ee92e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x78ee92e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x78ee92cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x78ee9279c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x78ee92eb2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s4,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,4,"DGLError: [22:34:47] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x78ee92e94e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x78ee92e9a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x78ee9279d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x78ee92eb2833]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::CSRMatrix dgl::aten::impl::COOToCSR<(DGLDeviceType)2, long>(dgl::aten::COOMatrix)+0xaf) [0x78ee92eb2dcf]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s5,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,5,"DGLError: [22:34:47] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x78ee92e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x78ee92e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x78ee92cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x78ee9279c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x78ee92eb2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s6,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,6,"DGLError: [22:34:47] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x78ee92e94e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x78ee92e9a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x78ee9279d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x78ee92eb2833]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::CSRMatrix dgl::aten::impl::COOToCSR<(DGLDeviceType)2, long>(dgl::aten::COOMatrix)+0xaf) [0x78ee92eb2dcf]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s7,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,7,"DGLError: [22:34:47] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x78ee92e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x78ee92e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x78ee92cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x78ee9279c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x6b) [0x78ee92eb284b]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s0,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,0,"DGLError: [22:34:47] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x757650675864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x75765067838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7576504f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x75764ff9c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x97) [0x75765069a307]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x75764ff9d98d]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x7576506b2833]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x75764ffc217a]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x7576506b629c]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s8,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,8,"DGLError: [22:34:47] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x78ee92e94e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x78ee92e9a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x78ee9279d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x78ee92eb2833]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x78ee927c217a]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x78ee92eb629c]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x78ee927b553b]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x78ee928053c9]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::CSRMatrix dgl::aten::impl::COOToCSR<(DGLDeviceType)2, long>(dgl::aten::COOMatrix)+0xaf) [0x78ee92eb2dcf]
+
+"
+P0__tfinance__ghrn__rose_x__k20__aNone__ghrn_h__s9,ghrn_rq1_static,P0,tfinance,ghrn,rose_x,9,"DGLError: [22:34:48] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x757650694e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x75765069a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x75764ff9d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x7576506b2833]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x75764ffc217a]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x7576506b629c]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x75764ffb553b]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x7576500053c9]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::CSRMatrix dgl::aten::impl::COOToCSR<(DGLDeviceType)2, long>(dgl::aten::COOMatrix)+0xaf) [0x7576506b2dcf]
+
+"

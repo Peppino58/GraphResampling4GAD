@@ -1,0 +1,86 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 6,
+ "dataset": "coauthor_cs",
+ "epochs_run": 58,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__coauthor_cs__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s9",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 6805,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "effective": "adasyn",
+  "fallback_reason": null,
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 4
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 18
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 20
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 9,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "fed252ff58daf6ad48fde699a2871f44b17cb1b3203d010ce2bb244f8ee0ddcf",
+  "train_mask": "bcd6b10f453bb22522caf2ec441fa02269eff4dacc88c1096f6bf6d8cc4d41e4",
+  "val_mask": "17952764bccf8e697f7e7d6534fd22e26a5d238813082c0911af13d6c3ae8ef4"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 740, in run_graph_trial
+    return _run_graph_trial(spec, holder)
+  File "paper/final_run/runners.py", line 782, in _run_graph_trial
+    test_score = detector.train()
+  File "models/spacegnn.py", line 409, in train
+    probs = self.predict(chunks)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "models/spacegnn.py", line 390, in predict
+    blocks = self._blocks(index)
+  File "models/spacegnn.py", line 360, in _blocks
+    return [dgl.to_block(dgl.in_subgraph(self.graph, index), index)]
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/subgraph.py", line 468, in in_subgraph
+    sgi = _CAPI_DGLInSubgraph(graph._graph, nodes_all_types, relabel_nodes)
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 227, in dgl._ffi._cy3.core.FuncCall
+  File "dgl/_ffi/_cython/./function.pxi", line 217, in dgl._ffi._cy3.core.FuncCall3
+dgl._ffi.base.DGLError: [18:34:25] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x79afca075864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x79afca07838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x79afc9ef4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::IndexSelect<(DGLDeviceType)2, long, long>(dgl::runtime::NDArray, dgl::runtime::NDArray)+0x197) [0x79afca087797]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::IndexSelect(dgl::runtime::NDArray, dgl::runtime::NDArray)+0xffe) [0x79afc999fa9e]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CSR::OutEdges(unsigned long, dgl::runtime::NDArray) const+0x1f7) [0x79afca04f347]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::InEdges(unsigned long, dgl::runtime::NDArray) const+0xcc) [0x79afca0413ec]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::InEdges(unsigned long, dgl::runtime::NDArray) const+0x49) [0x79afc9f45189]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::InEdgeGraphNoRelabelNodes(std::shared_ptr<dgl::BaseHeteroGraph>, std::vector<dgl::runtime::NDArray, std::allocator<dgl::runtime::NDArray> > const&)+0x77c) [0x79afc9fe89cc]
+
+

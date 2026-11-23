@@ -1,0 +1,51 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 74,
+ "dataset": "tolokers",
+ "epochs_run": 126,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__tolokers__gatv2__none__k20__aNone__gatv2_h__s9",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 10,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 9,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "a7c4a79c72830e1f6a72b03b54e81381b450d87938570056e2dda30f4aa0995c",
+  "train_mask": "39a262b9c9a4bcbe41940e8b32d8fbdc765c4c1cb19031a6ad5afa8a892b0de6",
+  "val_mask": "0d2c5c24ce94d5b7606c42b9709be8b321ce025eb2fc743e2ddd8f04feb995a7"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

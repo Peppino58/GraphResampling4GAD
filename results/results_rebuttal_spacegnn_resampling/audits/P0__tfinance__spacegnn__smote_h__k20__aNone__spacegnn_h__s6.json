@@ -1,0 +1,61 @@
+{
+ "alpha": null,
+ "arm": "smote_h",
+ "best_epoch": 10,
+ "class_weight_pos": null,
+ "config_source": "upstream name.py PARAMETERS['tfinance'] over main.py argparse defaults",
+ "curvature_init": {
+  "cneg": [
+   -0.09207034856081009,
+   -0.10204100608825684,
+   -0.08847682178020477
+  ],
+  "cpos": [
+   0.08344767242670059,
+   0.08761824667453766,
+   0.10539980232715607
+  ]
+ },
+ "dataset": "tfinance",
+ "epochs_run": 25,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__tfinance__spacegnn__smote_h__k20__aNone__spacegnn_h__s6",
+ "learner": "spacegnn",
+ "model": "spacegnn",
+ "n_neg": 80,
+ "order": "spacegnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "spacegnn_h",
+ "resampling": "per 50-node batch, each tower pre-out_linear H, shared seed",
+ "resolved_config": {
+  "alpha": 1,
+  "batch_size": 50,
+  "beta": 1,
+  "config_source": "upstream name.py PARAMETERS['tfinance'] over main.py argparse defaults",
+  "drop_rate": 0.1,
+  "hid_dim": 128,
+  "layer_num": 3,
+  "lr": 0.001,
+  "nepoch": 25,
+  "stdneg": 0.014494910647887382,
+  "stdpos": 0.01651592972722763,
+  "test_epoch": 25
+ },
+ "rows_added_per_tower_batch": [
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  32,
+  32
+ ],
+ "save_predictions": true,
+ "seed": 6,
+ "selection": "validation AUPRC only, every epoch"
+}

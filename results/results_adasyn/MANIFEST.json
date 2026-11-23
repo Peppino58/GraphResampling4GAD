@@ -1,0 +1,471 @@
+{
+  "arms": {
+    "adasyn_phi": {
+      "augmenter": "adasyn",
+      "implemented": true,
+      "note": "imblearn ADASYN on \u03a6, appendix promoted to P0",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "current_fill": {
+      "implemented": true,
+      "lane": "graph",
+      "note": "v3 discovery control: historical burn with random shortfall fill",
+      "pos_weight": "none"
+    },
+    "eligible_first_reignition_d2": {
+      "implemented": true,
+      "lane": "graph",
+      "note": "v3 candidate: SFFS p=0.6 d2 f4, eligible-first + connected re-ignition",
+      "pos_weight": "none"
+    },
+    "godm": {
+      "augmenter": "generated_rows",
+      "generator": true,
+      "implemented": true,
+      "note": "vendored GODM (godm_port/); gen_nodes = the ROS mass",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "matched_reignition_d2_exact": {
+      "implemented": true,
+      "lane": "graph",
+      "note": "v3 causal control: exact historical burn, then connected re-ignition",
+      "pos_weight": "none"
+    },
+    "none": {
+      "augmenter": "identity",
+      "implemented": true,
+      "note": "untouched rows, no weighting \u2014 the raw reference",
+      "pos_weight": "none"
+    },
+    "residual_identity": {
+      "implemented": true,
+      "lane": "graph",
+      "note": "v3 discovery control: residual-hard row duplication, no graph context",
+      "pos_weight": "none"
+    },
+    "ros": {
+      "augmenter": "ros",
+      "implemented": true,
+      "note": "imblearn RandomOverSampler \u2014 naive duplication, the control",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "rose": {
+      "augmenter": "rose",
+      "implemented": true,
+      "note": "ROSE (Menardi & Torelli 2014) = RandomOverSampler smoothed bootstrap; synthesises OUTSIDE the minority convex hull",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "sffs_island_view": {
+      "augmenter": "sffs_island_view",
+      "implemented": true,
+      "needs_csr": true,
+      "note": "d anomaly-seeded forest-fire islands; the island is message-passing context, only the seed's row is appended",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "smote_phi": {
+      "augmenter": "smote",
+      "implemented": true,
+      "note": "imblearn SMOTE on \u03a6, k_neighbors=5 with audited k=n_pos-1 reduction",
+      "pos_weight": "none",
+      "takes_alpha": true
+    },
+    "strict_no_fill": {
+      "implemented": true,
+      "lane": "graph",
+      "note": "v3 sampler control: historical SFFS burn, no random shortfall fill",
+      "pos_weight": "none"
+    },
+    "weight_only": {
+      "augmenter": "identity",
+      "implemented": true,
+      "note": "GADBench's automatic positive weighting, made visible",
+      "pos_weight": "auto"
+    }
+  },
+  "census": {
+    "p0_ablation_discovery": {
+      "cells": 5,
+      "datasets": 8,
+      "evaluation_scope": "validation_only",
+      "fits": 400,
+      "note": "blind five-rung adaptive resampling ablation; the true test mask is replaced by validation before detector construction",
+      "priority": 4,
+      "protocol": "P0"
+    },
+    "p0_confirm_reignition": {
+      "cells": 3,
+      "datasets": 8,
+      "evaluation_scope": "test",
+      "fits": 240,
+      "note": "sealed test-open confirmation of the v3 candidate + causal/sampler controls; comparators reused from results/trials.csv",
+      "priority": 5,
+      "protocol": "P0"
+    },
+    "p0_confirm_reignition_injected": {
+      "cells": 3,
+      "datasets": 9,
+      "evaluation_scope": "test",
+      "fits": 270,
+      "note": "extension of the v3 mechanism to the injected/synthetic P0 panel (9 datasets); not covered by discovery",
+      "priority": 5,
+      "protocol": "P0"
+    },
+    "p0_end_to_end": {
+      "cells": 7,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 1190,
+      "note": "detectors that need no external augmenter",
+      "priority": 1,
+      "protocol": "P0"
+    },
+    "p0_factorial": {
+      "cells": 14,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 2380,
+      "note": "primary table: augmentation \u00d7 tree detector at the GADBench budget",
+      "priority": 1,
+      "protocol": "P0"
+    },
+    "p0_generative": {
+      "cells": 1,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 170,
+      "note": "published generative augmentation, ROS-matched mass",
+      "priority": 1,
+      "protocol": "P0"
+    },
+    "p0_raw_baseline": {
+      "cells": 2,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 340,
+      "note": "plain trees on raw X (no \u03a6 aggregation), reference for the graph-derived-feature main tables",
+      "priority": 1,
+      "protocol": "P0"
+    },
+    "pfull_confirm_reignition": {
+      "cells": 3,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 510,
+      "note": "v3 mechanism under full supervision on CORE (17 datasets); the 8 organic reproduce discovery, the 9 injected extend it",
+      "priority": 5,
+      "protocol": "Pfull"
+    },
+    "pfull_end_to_end": {
+      "cells": 7,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 1190,
+      "note": "full-supervision point for the dedicated detectors; closes the P0/Pk/Pfull grid. An OOM here counts as a result, not retried",
+      "priority": 3,
+      "protocol": "Pfull"
+    },
+    "pfull_supervised": {
+      "cells": 12,
+      "datasets": 17,
+      "evaluation_scope": "test",
+      "fits": 2040,
+      "note": "full supervision reference, lowest priority",
+      "priority": 3,
+      "protocol": "Pfull"
+    },
+    "pk_budget": {
+      "cells": 12,
+      "datasets": 6,
+      "evaluation_scope": "test",
+      "fits": 2160,
+      "note": "label-budget curve; the k=20 point is read from the P0 orders",
+      "priority": 2,
+      "protocol": "Pk"
+    },
+    "pk_confirm_reignition": {
+      "cells": 3,
+      "datasets": 6,
+      "evaluation_scope": "test",
+      "fits": 540,
+      "note": "v3 mechanism on the Pk budget curve, full PANEL_6 (k=5,10,50); weibo/tfinance/fdcompcn reproduce discovery, the rest extend it",
+      "priority": 5,
+      "protocol": "Pk"
+    },
+    "pk_end_to_end": {
+      "cells": 6,
+      "datasets": 6,
+      "evaluation_scope": "test",
+      "fits": 1080,
+      "note": "published six-detector budget curve; the k=20 point is read from p0_end_to_end",
+      "priority": 2,
+      "protocol": "Pk"
+    }
+  },
+  "code_sha256": {
+    "models/detector.py": "sha256:8dc649d9636a64a7",
+    "models/gnn.py": "sha256:6499213940bc2795",
+    "models/new_residual.py": "sha256:eaf6de9b9780583e",
+    "paper/final_run/launcher.py": "sha256:eb4c223571ee8f7d",
+    "paper/final_run/lightgad.py": "sha256:803093bcb3014ef2",
+    "paper/final_run/order_launcher.py": "sha256:f5f2d0e5baab991a",
+    "paper/final_run/runners.py": "sha256:25b0893d8f9d7928",
+    "samplers/base.py": "sha256:139638678fb003d5",
+    "samplers/sffs.py": "sha256:203dea1b54f95b5e",
+    "samplers/smote.py": "sha256:bdebc6ea71d5bdf8",
+    "utils.py": "sha256:00c32634312a8e69"
+  },
+  "created": "2026-08-28T05:00:01",
+  "env": {
+    "imblearn": "0.14.2",
+    "numpy": "2.2.6",
+    "python": "3.10.20",
+    "sklearn": "1.7.2",
+    "xgboost": "1.7.6"
+  },
+  "git_commit": "f8452f5e25e1aaba4c21d55f166b1444da312f94",
+  "learners": {
+    "balanced_rf_phi": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "row",
+      "note": "imblearn BalancedRandomForest, documented defaults",
+      "resolved": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 0,
+        "replacement": true,
+        "sampling_strategy": "all",
+        "verbose": 0,
+        "warm_start": false
+      },
+      "supervised": true
+    },
+    "bwgnn": {
+      "implemented": true,
+      "kind": "gnn",
+      "lane": "graph",
+      "note": "GADBench default config",
+      "resolved": {
+        "drop_rate": 0,
+        "epochs": 200,
+        "lr": 0.01,
+        "metric": "AUPRC",
+        "patience": 50
+      },
+      "supervised": true
+    },
+    "godm_upstream": "github.com/kayzliu/godm@bf1e61d9",
+    "graphsage": {
+      "implemented": true,
+      "kind": "gnn",
+      "lane": "graph",
+      "note": "GADBench default config",
+      "resolved": {
+        "drop_rate": 0,
+        "epochs": 200,
+        "injected_override": {
+          "agg": "mean",
+          "dropout_rate": 0.3,
+          "h_feats": 64,
+          "num_layers": 2
+        },
+        "lr": 0.01,
+        "metric": "AUPRC",
+        "patience": 50
+      },
+      "supervised": true
+    },
+    "iforest_phi": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "row",
+      "note": "sklearn IsolationForest on \u03a6; uses NO labels, so it is fitted on every evaluable node (transductive) rather than on the 100 revealed rows",
+      "resolved": {
+        "bootstrap": false,
+        "contamination": "auto",
+        "max_features": 1.0,
+        "max_samples": "auto",
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "lightgad_plus": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "graph",
+      "note": "official LightGAD+ config",
+      "resolved": {
+        "batch_size": 2000,
+        "dims": 200,
+        "learning_rate": 0.2,
+        "max_depth": 12,
+        "n_estimators": 200,
+        "official_datasets": [
+          "amazon",
+          "elliptic",
+          "questions",
+          "reddit",
+          "tfinance",
+          "tolokers",
+          "tsocial",
+          "weibo",
+          "yelp"
+        ],
+        "upstream": "github.com/lxdgogogo/LIGHTGAD@c727e114"
+      },
+      "supervised": true
+    },
+    "new_residual": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "graph",
+      "note": "models/new_residual.py, selected v2 config",
+      "resolved": {
+        "base_score": 0.5,
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "other_keys": "models.new_residual.NewResidual._DEFAULTS",
+        "subsample": 1.0,
+        "tree_method": "hist"
+      },
+      "supervised": true
+    },
+    "new_residual_phi": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "graph",
+      "note": "models/new_residual.py NewResidualPhi: SFFS central views replaced by SMOTE-\u03a6 on the difficulty-flagged seeds",
+      "resolved": {
+        "base_score": 0.5,
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "other_keys": "models.new_residual.NewResidualPhi._DEFAULTS",
+        "subsample": 1.0,
+        "tree_method": "hist"
+      },
+      "supervised": true
+    },
+    "rf_graph": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "row",
+      "note": "pinned GADBench RFGraph defaults",
+      "resolved": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "supervised": true
+    },
+    "xgb_graph": {
+      "implemented": true,
+      "kind": "tree",
+      "lane": "row",
+      "note": "pinned GADBench XGBGraph defaults",
+      "resolved": {
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "early_stopping_rounds": null,
+        "enable_categorical": false,
+        "eval_metric": "<function average_precision_score at 0x7e5eb9991630>",
+        "feature_types": null,
+        "gamma": null,
+        "gpu_id": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": null,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": null,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": NaN,
+        "monotone_constraints": null,
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "num_parallel_tree": null,
+        "objective": "binary:logistic",
+        "predictor": null,
+        "random_state": 0,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": null,
+        "subsample": null,
+        "tree_method": "gpu_hist",
+        "use_label_encoder": null,
+        "validate_parameters": null,
+        "verbosity": 0
+      },
+      "supervised": true
+    }
+  },
+  "protocols": {
+    "limited": {
+      "K_MAX": 50,
+      "nested_budgets": true,
+      "test": "evaluable nodes minus a reservoir of 70 anomalies and 160 normals, identical for every k",
+      "train": "k anomalies + 80 normals (permutation prefix)",
+      "val": "20 anomalies + 80 normals, disjoint, identical for every k"
+    },
+    "official_full": "GADBench official masks, columns 0..9",
+    "shared_masks": "masks drawn once per (dataset, protocol kind, k, seed) and reused by every learner and arm",
+    "transductive": "whole graph and all attributes always visible; only labels are hidden"
+  },
+  "representation": "phi = [X || MX || M2X], GIN_noparam(num_layers=2, agg=mean, init_eps=-1) on cuda; raw = X",
+  "seed_rule": "seed_value = 3407 + 10*trial",
+  "total_declared": 12510
+}

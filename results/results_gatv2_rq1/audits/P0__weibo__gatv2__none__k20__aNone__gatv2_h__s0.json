@@ -1,0 +1,51 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 3,
+ "dataset": "weibo",
+ "epochs_run": 55,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__weibo__gatv2__none__k20__aNone__gatv2_h__s0",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 400,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 0,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "da3bbab6be97c4966c9def2604f5686c6f6d09127e29a828a5b51b219b68f679",
+  "train_mask": "8c5cad79b94fa38d823e402a71bfde836b90f4e1cb1d67f35cf1c5489fa59c29",
+  "val_mask": "3b076e59bbad5b3c9283e535f85385afe33434514973e83b6e1570d02fcb0d27"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

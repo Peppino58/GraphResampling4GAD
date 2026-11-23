@@ -1,0 +1,95 @@
+{
+ "alpha": null,
+ "arm": "adasyn_h",
+ "best_epoch": 1,
+ "dataset": "flickr",
+ "epochs_run": 53,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__flickr__bwgnn__adasyn_h__k20__aNone__bwgnn_h__s2",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 12047,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "effective": "smote",
+  "fallback_reason": "no_majority_neighbours",
+  "requested": "adasyn",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "count_adjustment": "trim_or_repeat_to_exact_target",
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 0
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 2
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 6
+  },
+  {
+   "audit": {
+    "effective": "adasyn",
+    "fallback_reason": null,
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 7
+  },
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": "no_majority_neighbours",
+    "requested": "adasyn",
+    "rows_added": 60
+   },
+   "epoch": 15
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 2,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "a8a8c1503a5c3e043445376ff2b3c03e2d0b35205786b95f11667b582fc61235",
+  "train_mask": "d6dc90fcbdb135bf7a15ef35ef70b675a33dab78c31999eb344c83a411c6417c",
+  "val_mask": "9e283ea0ce3175e460fa4f0919b665a3367f9ccf1e3ee3d3dc5179d6de737ab2"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

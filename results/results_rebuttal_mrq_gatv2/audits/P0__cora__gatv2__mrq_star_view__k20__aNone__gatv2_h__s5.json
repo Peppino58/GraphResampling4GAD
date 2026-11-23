@@ -1,0 +1,388 @@
+{
+ "alpha": null,
+ "arm": "mrq_star_view",
+ "best_epoch": 14,
+ "dataset": "cora",
+ "epochs_run": 66,
+ "evaluation_scope": "test",
+ "graph_preprocessing": null,
+ "k_pos": 20,
+ "key": "P0__cora__gatv2__mrq_star_view__k20__aNone__gatv2_h__s5",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 1433,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "island_nodes": [
+   [
+    134,
+    406
+   ],
+   [
+    150,
+    1942,
+    310
+   ],
+   [
+    172,
+    240
+   ],
+   [
+    424,
+    1203
+   ],
+   [
+    523,
+    949
+   ],
+   [
+    627,
+    326
+   ],
+   [
+    730,
+    398
+   ],
+   [
+    799,
+    326
+   ],
+   [
+    863,
+    794,
+    38,
+    429,
+    1160
+   ],
+   [
+    894,
+    1845
+   ],
+   [
+    962,
+    1807
+   ],
+   [
+    1444,
+    2323
+   ],
+   [
+    1451,
+    2564,
+    194
+   ],
+   [
+    1547,
+    395,
+    862
+   ],
+   [
+    1741,
+    1358
+   ],
+   [
+    1895,
+    657,
+    968
+   ],
+   [
+    2238,
+    151,
+    706
+   ],
+   [
+    2355,
+    657,
+    968
+   ],
+   [
+    2399,
+    395,
+    862
+   ],
+   [
+    2468,
+    2623
+   ],
+   [
+    134,
+    406
+   ],
+   [
+    150,
+    1942,
+    310
+   ],
+   [
+    172,
+    240
+   ],
+   [
+    424,
+    1203
+   ],
+   [
+    523,
+    949
+   ],
+   [
+    627,
+    326
+   ],
+   [
+    730,
+    398
+   ],
+   [
+    799,
+    326
+   ],
+   [
+    863,
+    794,
+    38,
+    429,
+    1160
+   ],
+   [
+    894,
+    1845
+   ],
+   [
+    962,
+    1807
+   ],
+   [
+    1444,
+    2323
+   ],
+   [
+    1451,
+    2564,
+    194
+   ],
+   [
+    1547,
+    395,
+    862
+   ],
+   [
+    1741,
+    1358
+   ],
+   [
+    1895,
+    657,
+    968
+   ],
+   [
+    2238,
+    151,
+    706
+   ],
+   [
+    2355,
+    657,
+    968
+   ],
+   [
+    2399,
+    395,
+    862
+   ],
+   [
+    2468,
+    2623
+   ],
+   [
+    134,
+    406
+   ],
+   [
+    150,
+    1942,
+    310
+   ],
+   [
+    172,
+    240
+   ],
+   [
+    424,
+    1203
+   ],
+   [
+    523,
+    949
+   ],
+   [
+    627,
+    326
+   ],
+   [
+    730,
+    398
+   ],
+   [
+    799,
+    326
+   ],
+   [
+    863,
+    794,
+    38,
+    429,
+    1160
+   ],
+   [
+    894,
+    1845
+   ],
+   [
+    962,
+    1807
+   ],
+   [
+    1444,
+    2323
+   ],
+   [
+    1451,
+    2564,
+    194
+   ],
+   [
+    1547,
+    395,
+    862
+   ],
+   [
+    1741,
+    1358
+   ],
+   [
+    1895,
+    657,
+    968
+   ],
+   [
+    2238,
+    151,
+    706
+   ],
+   [
+    2355,
+    657,
+    968
+   ],
+   [
+    2399,
+    395,
+    862
+   ],
+   [
+    2468,
+    2623
+   ]
+  ],
+  "island_sizes": [
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   5,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   5,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   5,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2
+  ],
+  "loss_scope": "seed_only",
+  "rows_added": 60,
+  "view": "UniGAD MRQ one-hop star, deterministic"
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 5,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "39783aa8969ede0cfebf68c29b5cedbf1a1b00dea258a2b905c37c1690ec7fd3",
+  "train_mask": "8dbfccae78f21645ae4c54caee96e925f602cd27235ee7ab7ef3395fd72ecf49",
+  "val_mask": "385f39fb1f17d4e38ebf401a9189eebd67e43537d8d77806fdd99d496bd767cd"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

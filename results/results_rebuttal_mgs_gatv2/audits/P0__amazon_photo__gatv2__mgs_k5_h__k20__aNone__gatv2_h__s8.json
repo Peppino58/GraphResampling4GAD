@@ -1,0 +1,67 @@
+{
+ "alpha": null,
+ "arm": "mgs_k5_h",
+ "best_epoch": 26,
+ "dataset": "amazon_photo",
+ "epochs_run": 78,
+ "evaluation_scope": "test",
+ "graph_preprocessing": null,
+ "k_pos": 20,
+ "key": "P0__amazon_photo__gatv2__mgs_k5_h__k20__aNone__gatv2_h__s8",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 745,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "effective": "mgs_k5",
+  "fallback_reason": null,
+  "k_eff": 5,
+  "requested": "mgs_k5",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "mgs_k5",
+    "fallback_reason": null,
+    "k_eff": 5,
+    "requested": "mgs_k5",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 8,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "12b28698ad5d331ff516f7f2f14d044ceaba4350830d05c8ab7d2e78891cc3fb",
+  "train_mask": "b7991897b5fd07e076d4206a3095fb7ba381d9dc76e98a461c52d700058ed64a",
+  "val_mask": "7db7ccfa43d1eaaadbae954780fbe5b95c3f792c5a94d707d3792340a881d6a2"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

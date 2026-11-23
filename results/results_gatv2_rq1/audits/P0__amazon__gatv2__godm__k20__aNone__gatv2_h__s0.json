@@ -1,0 +1,56 @@
+{
+ "alpha": null,
+ "arm": "godm",
+ "best_epoch": 44,
+ "dataset": "amazon",
+ "epochs_run": 96,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__amazon__gatv2__godm__k20__aNone__gatv2_h__s0",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 25,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_godm",
+ "pos_weight": "none",
+ "priority": 2,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "cache": "paper/final_run/cache/generated/ckpt/godm__amazon__limited__k20__n80__s0__aNone_aug_data.pt",
+  "generated_edges": 500,
+  "generation_reused": true,
+  "phi_features_verified": true,
+  "rows_added": 60,
+  "split_verified": true
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 0,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "b7a5a6e0caf04fd049a5fc33efbf9cfaa303cde5bb8e3ce9b55138506715c44d",
+  "train_mask": "15d68df69c0f560703b53569a04484c74f24015c31feacde358add07d6e57730",
+  "val_mask": "942bccda44e9ec57b24df981fba57cda481beeacaf4b857562ce4cefe4529f91"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

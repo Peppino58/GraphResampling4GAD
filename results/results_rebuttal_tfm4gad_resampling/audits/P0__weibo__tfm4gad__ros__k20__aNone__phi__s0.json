@@ -1,0 +1,129 @@
+{
+ "alpha": null,
+ "arm": "ros",
+ "dataset": "weibo",
+ "detector": "TFM4GADDetector",
+ "detector_audit": {
+  "backbone": "TabPFN-v2 classifier",
+  "best_epoch": null,
+  "checkpoint_sha256": "f65a35685aeef42e31b796d9bfa34e68d6fc780bc98e7bff7763802964cf435f",
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (weibo has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "context": {
+   "effective": "random",
+   "fallback_reason": null,
+   "k_eff": null,
+   "n_inferred_categorical": 0,
+   "n_pos_post": 80,
+   "n_rows_post": 160,
+   "n_rows_pre": 100,
+   "requested": "random",
+   "resampler": "random"
+  },
+  "epochs_run": 0,
+  "license": "README states Apache-2.0, no LICENSE file; weights: Prior Labs License 1.1 (Apache-2.0 + attribution)",
+  "max_features_per_estimator": 500,
+  "n_estimators": 8,
+  "peak_gpu_mem_mb": 706.3056640625,
+  "raw_dim": 400,
+  "resolved_config": {
+   "augmentation": {
+    "degree": {
+     "enable": true,
+     "log": true
+    },
+    "enable": true,
+    "laplacian_pe": {
+     "approx_method": "randomized_svd",
+     "approx_threshold": 100000,
+     "enable": true,
+     "k": 16
+    },
+    "neighbor": {
+     "agg": "mean",
+     "enable": true,
+     "num_layers": 2,
+     "sc": false,
+     "type": "bwgnn"
+    },
+    "pagerank": {
+     "alpha": 0.85,
+     "enable": true,
+     "log": true,
+     "max_iterations": 100,
+     "tol": 1e-06
+    }
+   },
+   "batch_size": 2048,
+   "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (weibo has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+   "feat_trans": "no",
+   "model_ckpt": "tabpfn-v2-classifier.ckpt",
+   "n_anomalies": 20,
+   "pos_weight": "none",
+   "random_state": 3407,
+   "resampler": "random"
+  },
+  "selection": "none (in-context, no epochs); validation scored for reporting",
+  "softmax_temperature": 0.9,
+  "table_dim": 1218,
+  "table_time_s": 0.265643835067749,
+  "tabpfn_version": "6.0.6",
+  "upstream": "github.com/Cloudy1225/TFM4GAD@4bb8a5147a8589fe775ea8aa610d0e5a18ab0614",
+  "wall_time_s": 16.197946548461914,
+  "wide_table_subsampling": true
+ },
+ "evaluation_scope": "test",
+ "fit_time": 16.198660850524902,
+ "k_pos": 20,
+ "key": "P0__weibo__tfm4gad__ros__k20__aNone__phi__s0",
+ "lane": "graph",
+ "learner": "tfm4gad",
+ "model_config": {
+  "augmentation": {
+   "degree": {
+    "enable": true,
+    "log": true
+   },
+   "enable": true,
+   "laplacian_pe": {
+    "approx_method": "randomized_svd",
+    "approx_threshold": 100000,
+    "enable": true,
+    "k": 16
+   },
+   "neighbor": {
+    "agg": "mean",
+    "enable": true,
+    "num_layers": 2,
+    "sc": false,
+    "type": "bwgnn"
+   },
+   "pagerank": {
+    "alpha": 0.85,
+    "enable": true,
+    "log": true,
+    "max_iterations": 100,
+    "tol": 1e-06
+   }
+  },
+  "batch_size": 2048,
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (weibo has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "feat_trans": "no",
+  "in_feats": 400,
+  "model_ckpt": "tabpfn-v2-classifier.ckpt",
+  "n_anomalies": 20,
+  "pos_weight": "none",
+  "random_state": 3407,
+  "resampler": "random"
+ },
+ "n_neg": 80,
+ "order": "rb_tfm4gad_resampling",
+ "pos_weight": "none",
+ "priority": 2,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "phi",
+ "save_predictions": true,
+ "seed": 0,
+ "seed_value": 3407,
+ "true_test_mask_hash": "sha256:da3bbab6be97c496"
+}

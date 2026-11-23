@@ -1,0 +1,881 @@
+{
+ "arms": {
+  "adasyn_phi": {
+   "augmenter": "adasyn",
+   "implemented": true,
+   "note": "imblearn ADASYN on \u03a6, appendix promoted to P0",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "as_published": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "published method unchanged, including its own imbalance handling; see the detector's docstring",
+   "pos_weight": "repo_default"
+  },
+  "current_fill": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "v3 discovery control: historical burn with random shortfall fill",
+   "pos_weight": "none"
+  },
+  "eligible_first_reignition_d2": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "v3 candidate: SFFS p=0.6 d2 f4, eligible-first + connected re-ignition",
+   "pos_weight": "none"
+  },
+  "godm": {
+   "augmenter": "generated_rows",
+   "generator": true,
+   "implemented": true,
+   "note": "vendored GODM (godm_port/); gen_nodes = the ROS mass",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "matched_reignition_d2_exact": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "v3 causal control: exact historical burn, then connected re-ignition",
+   "pos_weight": "none"
+  },
+  "mgs_k5_phi": {
+   "augmenter": "mgs_k5",
+   "implemented": true,
+   "note": "MGS on \u03a6 with K = 5, the smote_phi neighbourhood",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "mgs_phi": {
+   "augmenter": "mgs",
+   "implemented": true,
+   "note": "Multivariate Gaussian SMOTE on \u03a6 at the mgs-grf default K = d, reduced to the n_pos-1 neighbours that exist (the package raises there); K_eff is audited",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "mrq_star_view": {
+   "augmenter": "mrq_star_view",
+   "implemented": true,
+   "needs_csr": true,
+   "note": "sffs_island_view with UniGAD's MRQSampler (Lin et al. 2024) as the view: d anomaly-seeded one-hop stars, Rayleigh-quotient neighbour selection; deterministic, so n_pos distinct views are cycled",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "none": {
+   "augmenter": "identity",
+   "implemented": true,
+   "note": "untouched rows, no weighting \u2014 the raw reference",
+   "pos_weight": "none"
+  },
+  "residual_identity": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "v3 discovery control: residual-hard row duplication, no graph context",
+   "pos_weight": "none"
+  },
+  "rf_class_weight": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: no allocation, class weights",
+   "pos_weight": "none"
+  },
+  "rf_residual_copies": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: same allocation as identity rows",
+   "pos_weight": "none"
+  },
+  "rf_residual_smote_phi": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: same allocation as SMOTE-\u03a6 rows",
+   "pos_weight": "none"
+  },
+  "rf_residual_views": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: same allocation as graph views, fixed mass",
+   "pos_weight": "none"
+  },
+  "rf_residual_views_added_mass": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: same views, full source weights",
+   "pos_weight": "none"
+  },
+  "rf_residual_weights": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 with RFGraph: residual allocation as row weights",
+   "pos_weight": "none"
+  },
+  "ros": {
+   "augmenter": "ros",
+   "implemented": true,
+   "note": "imblearn RandomOverSampler \u2014 naive duplication, the control",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose": {
+   "augmenter": "rose",
+   "implemented": true,
+   "note": "ROSE (Menardi & Torelli 2014) = RandomOverSampler smoothed bootstrap; synthesises OUTSIDE the minority convex hull",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_all_blocks": {
+   "augmenter": "rose_all_blocks",
+   "implemented": true,
+   "note": "ROSE draws and noise, perturbation kept on \u03a6 blocks (0, 1, 2) only; the other columns keep the source row's values",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_p2x": {
+   "augmenter": "rose_p2x",
+   "implemented": true,
+   "note": "ROSE draws and noise, perturbation kept on \u03a6 blocks (2,) only; the other columns keep the source row's values",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_px": {
+   "augmenter": "rose_px",
+   "implemented": true,
+   "note": "ROSE draws and noise, perturbation kept on \u03a6 blocks (1,) only; the other columns keep the source row's values",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_s010": {
+   "augmenter": "rose_s010",
+   "implemented": true,
+   "note": "ROSE draws and unit noise, window multiplied by 0.1 (imblearn shrinkage; `rose` is 1, `ros` is 0)",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_s025": {
+   "augmenter": "rose_s025",
+   "implemented": true,
+   "note": "ROSE draws and unit noise, window multiplied by 0.25 (imblearn shrinkage; `rose` is 1, `ros` is 0)",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_s050": {
+   "augmenter": "rose_s050",
+   "implemented": true,
+   "note": "ROSE draws and unit noise, window multiplied by 0.5 (imblearn shrinkage; `rose` is 1, `ros` is 0)",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_s200": {
+   "augmenter": "rose_s200",
+   "implemented": true,
+   "note": "ROSE draws and unit noise, window multiplied by 2.0 (imblearn shrinkage; `rose` is 1, `ros` is 0)",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "rose_x": {
+   "augmenter": "rose_x",
+   "implemented": true,
+   "note": "ROSE draws and noise, perturbation kept on \u03a6 blocks (0,) only; the other columns keep the source row's values",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "sffs_island_view": {
+   "augmenter": "sffs_island_view",
+   "implemented": true,
+   "needs_csr": true,
+   "note": "d anomaly-seeded forest-fire islands; the island is message-passing context, only the seed's row is appended",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "smote_phi": {
+   "augmenter": "smote",
+   "implemented": true,
+   "note": "imblearn SMOTE on \u03a6, k_neighbors=5 with audited k=n_pos-1 reduction",
+   "pos_weight": "none",
+   "takes_alpha": true
+  },
+  "strict_no_fill": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "v3 sampler control: historical SFFS burn, no random shortfall fill",
+   "pos_weight": "none"
+  },
+  "w3_duplicate_bin1024": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: duplicate, bin1024",
+   "pos_weight": "none"
+  },
+  "w3_duplicate_bin64": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: duplicate, bin64",
+   "pos_weight": "none"
+  },
+  "w3_duplicate_exact": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: duplicate, exact",
+   "pos_weight": "none"
+  },
+  "w3_duplicate_mcw0": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: duplicate, mcw0",
+   "pos_weight": "none"
+  },
+  "w3_graph_views": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3: same allocation represented by eligible connected graph views",
+   "pos_weight": "none"
+  },
+  "w3_hard_reweight": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3: residual allocation collapsed onto source rows",
+   "pos_weight": "none"
+  },
+  "w3_no_allocation": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3: blockwise control without residual mass transfer",
+   "pos_weight": "none"
+  },
+  "w3_none_bin1024": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: none, bin1024",
+   "pos_weight": "none"
+  },
+  "w3_none_bin64": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: none, bin64",
+   "pos_weight": "none"
+  },
+  "w3_none_exact": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: none, exact",
+   "pos_weight": "none"
+  },
+  "w3_none_mcw0": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: none, mcw0",
+   "pos_weight": "none"
+  },
+  "w3_residual_duplicate": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3: same allocation represented by physical identity rows",
+   "pos_weight": "none"
+  },
+  "w3_reweight_bin1024": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: reweight, bin1024",
+   "pos_weight": "none"
+  },
+  "w3_reweight_bin64": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: reweight, bin64",
+   "pos_weight": "none"
+  },
+  "w3_reweight_exact": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: reweight, exact",
+   "pos_weight": "none"
+  },
+  "w3_reweight_mcw0": {
+   "implemented": true,
+   "lane": "graph",
+   "note": "W3 nuisance control: reweight, mcw0",
+   "pos_weight": "none"
+  },
+  "weight_only": {
+   "augmenter": "identity",
+   "implemented": true,
+   "note": "GADBench's automatic positive weighting, made visible",
+   "pos_weight": "auto"
+  }
+ },
+ "census": {
+  "rb_bridge_bwgnn": {
+   "cells": 18,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 3060,
+   "note": "\u03a6 := frozen BWGNN H (96-d), arms + retrained heads. mlp_head x weight_only is the like-for-like retrain of the end-to-end head; the end-to-end reference is the encoder twin score stored beside H",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_bridge_graphsage": {
+   "cells": 18,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 3060,
+   "note": "\u03a6 := frozen GraphSAGE H, arms + retrained heads",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_budget_grid_n20": {
+   "cells": 6,
+   "datasets": 6,
+   "evaluation_scope": "test",
+   "fits": 1080,
+   "note": "k anomalies x n normals, train labels nested in both (permutation prefixes), validation and test nodes those of P0 in every cell; run the three with --priority 3",
+   "priority": 3,
+   "protocol": "Pkn20"
+  },
+  "rb_budget_grid_n40": {
+   "cells": 6,
+   "datasets": 6,
+   "evaluation_scope": "test",
+   "fits": 1080,
+   "note": "k anomalies x n normals, train labels nested in both (permutation prefixes), validation and test nodes those of P0 in every cell; run the three with --priority 3",
+   "priority": 3,
+   "protocol": "Pkn40"
+  },
+  "rb_budget_grid_n80": {
+   "cells": 6,
+   "datasets": 6,
+   "evaluation_scope": "test",
+   "fits": 1080,
+   "note": "k anomalies x n normals, train labels nested in both (permutation prefixes), validation and test nodes those of P0 in every cell; run the three with --priority 3",
+   "priority": 3,
+   "protocol": "Pkn80"
+  },
+  "rb_gnn_baselines": {
+   "cells": 5,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 850,
+   "note": "recent supervised GAD GNNs at their published configuration; checkpoint selected on validation AUPRC",
+   "priority": 1,
+   "protocol": "P0"
+  },
+  "rb_inject_kladder": {
+   "cells": 6,
+   "datasets": 72,
+   "evaluation_scope": "test",
+   "fits": 4320,
+   "note": "dose-response of the norm leak: the standard recipe with k = 1, 2, 5, 15 candidates per attribute swap (k = 50 = the standard realisations of rb_inject_recipe / _hosts), nine graphs, two realisations; ROSE - CW on attribute swaps against the norm lift. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_inject_kladder",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_inject_organic": {
+   "cells": 8,
+   "datasets": 25,
+   "evaluation_scope": "test",
+   "fits": 2000,
+   "note": "E7: same graph, injected task. The organic task on the same graphs is read from results/trials.csv. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_inject_organic",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_inject_recipe": {
+   "cells": 8,
+   "datasets": 15,
+   "evaluation_scope": "test",
+   "fits": 1200,
+   "note": "second injection recipe (degree- and norm-preserving) vs the DOMINANT/CoLA recipe, 3 realisations each, same 3 support graphs; primary = dn - dom difference of ROSE - CW. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_inject_recipe",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_inject_recipe_hosts": {
+   "cells": 8,
+   "datasets": 34,
+   "evaluation_scope": "test",
+   "fits": 2720,
+   "note": "rb_inject_recipe on real-valued features: DOMINANT/CoLA (injsym) vs degree- and norm-preserving (injsymdn) on the six organic hosts, 3 realisations each; primary = ROSE - CW on contextual anomalies per recipe. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_inject_recipe_hosts",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_leak_columns": {
+   "cells": 8,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1360,
+   "note": "E3b: \u03a6 plus two explicit columns, in-degree and ||x||2 of the raw features (launcher._build_phi_dn); the resampling arms see them like any other column. Reference on \u03a6 = archived p0_factorial rows. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_leak_columns",
+   "priority": 6,
+   "protocol": "P0"
+  },
+  "rb_leak_columns_hosts": {
+   "cells": 8,
+   "datasets": 15,
+   "evaluation_scope": "test",
+   "fits": 1200,
+   "note": "E3b secondary: same cells on the 15 primary injected-organic variants; reference on \u03a6 = rb_inject_organic rows. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_leak_columns_hosts",
+   "priority": 7,
+   "protocol": "P0"
+  },
+  "rb_mgs": {
+   "cells": 4,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 680,
+   "note": "Multivariate Gaussian SMOTE on the rows of \u03a6, 60 rows to parity, unit weights, default trees; reference and the other samplers = archived p0_factorial rows. Declared before any result was read: primary arm = mgs_phi (K = d, the mgs-grf default, capped at n_pos - 1 = 19 because the package raises with K + 1 > n_pos; at that cap MGS is one Gaussian fitted to the 20 anomalies), sensitivity = mgs_k5_phi (K = 5); primary contrast = MGS - ROSE on the injected panel. Exploratory. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_mgs",
+   "priority": 8,
+   "protocol": "P0"
+  },
+  "rb_mrq": {
+   "cells": 2,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 340,
+   "note": "UniGAD MRQSampler as the view of an island arm: each of the 20 labelled anomalies with the one-hop neighbours the sampler keeps, \u03a6 re-aggregated inside that star, seed row appended, 60 rows to parity, unit weights, default trees. The sampler is deterministic and label-free: the 60 rows are the 20 views three times. Reference and the other samplers = archived p0_factorial rows. Declared before any result was read: primary contrast = MRQ view - ROS (same sources and mass, only the context differs), secondary = MRQ view - sffs_island_view and - class weighting, organic and injected panels. Exploratory. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_mrq",
+   "priority": 9,
+   "protocol": "P0"
+  },
+  "rb_rf_adaptive": {
+   "cells": 6,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1020,
+   "note": "E5: the adaptive mechanism controls with RFGraph as final learner. The XGBoost pipeline of each W3 config still runs, so residuals, sources and generated rows are those of Table 2; rf_class_weight must reproduce rf_graph/weight_only. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_rf_adaptive",
+   "priority": 5,
+   "protocol": "P0"
+  },
+  "rb_rose_bandwidth": {
+   "cells": 8,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1360,
+   "note": "ROSE bandwidth sensitivity: imblearn shrinkage 0.1, 0.25, 0.5, 2 on \u03a6, same source draws and unit noise as `rose` (shrinkage 1) and `ros` (0), whose archived p0_factorial rows are the two other points of the curve. No bandwidth is selected: the whole curve is reported, with the best-in-hindsight bandwidth as an upper bound. Exploratory. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_rose_bandwidth",
+   "priority": 10,
+   "protocol": "P0"
+  },
+  "rb_rose_blocks": {
+   "cells": 8,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1360,
+   "note": "ROSE noise kept on one block of \u03a6 = [X | PX | P\u00b2X], same source draws and noise as `rose`; rose_all_blocks is the control that must reproduce `rose`",
+   "priority": 4,
+   "protocol": "P0"
+  },
+  "rb_tabpfn_phi": {
+   "cells": 6,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1020,
+   "note": "TabPFN-v2 in-context on \u03a6, the trees' samplers on its 100-row context (\u2264160 rows); GODM rows and island draws are the archived ones, nothing regenerated (flickr s2 GODM = the trees' recorded generator failure). No CW arm: TabPFN takes no weights. Columns typed numeric; >500-column cells flagged wide_table_subsampling. Declared primary contrast: ROSE \u2212 NR on the injected panel. Run with the tabpfn interpreter, TABPFN_DISABLE_TELEMETRY=1, FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tabpfn_phi",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_tabpfn_phi_mgs": {
+   "cells": 2,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 340,
+   "note": "rb_mgs on TabPFN-v2's \u03a6 context (same rows and seeds as the trees); reference and the other samplers = archived rb_tabpfn_phi rows. Primary arm mgs_phi (K = 19), declared as in rb_mgs. Exploratory. Run like rb_tabpfn_phi, FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tabpfn_phi_mgs",
+   "priority": 8,
+   "protocol": "P0"
+  },
+  "rb_tabpfn_phi_mrq": {
+   "cells": 1,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 170,
+   "note": "rb_mrq on TabPFN-v2's \u03a6 context (same rows as the trees); reference and the other samplers = archived rb_tabpfn_phi rows. Contrasts declared as in rb_mrq. Exploratory. Run like rb_tabpfn_phi, FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tabpfn_phi_mrq",
+   "priority": 9,
+   "protocol": "P0"
+  },
+  "rb_tabpfn_phi_recipe": {
+   "cells": 2,
+   "datasets": 15,
+   "evaluation_scope": "test",
+   "fits": 300,
+   "note": "the two recipes of rb_inject_recipe read by TabPFN-v2 on \u03a6: does the ROSE gain of an in-context model also need the norm leak? Run like rb_tabpfn_phi, FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tabpfn_phi_recipe",
+   "priority": 3,
+   "protocol": "P0"
+  },
+  "rb_tabpfn_phi_recipe_hosts": {
+   "cells": 2,
+   "datasets": 36,
+   "evaluation_scope": "test",
+   "fits": 720,
+   "note": "same on the six organic hosts; FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tabpfn_phi_recipe_hosts",
+   "priority": 4,
+   "protocol": "P0"
+  },
+  "rb_tfm4gad": {
+   "cells": 1,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 170,
+   "note": "TFM4GAD (TabPFN-v2) as published: the 100 train rows are the in-context set, no validation use. Requires `tabpfn` (run with an interpreter that has it, TABPFN_DISABLE_TELEMETRY=1)",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_tfm4gad_resampling": {
+   "cells": 2,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 340,
+   "note": "TFM4GAD with the 20 context anomalies oversampled to parity (80/80, +60 rows) by ROS or ROSE on the flattened table; table, TabPFN and test rows unchanged. Reference = archived rb_tfm4gad rows. Run like rb_tfm4gad, with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tfm4gad_resampling",
+   "priority": 2,
+   "protocol": "P0"
+  },
+  "rb_tuned_trees": {
+   "cells": 8,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 1360,
+   "note": "GADBench random search (default config + 99 draws) on the 100 validation labels of each split. The GADBench-faithful cell is weight_only (GADBench always weights positives by n_neg/n_pos)",
+   "priority": 1,
+   "protocol": "P0"
+  },
+  "rb_tuned_trees_smote": {
+   "cells": 2,
+   "datasets": 17,
+   "evaluation_scope": "test",
+   "fits": 340,
+   "note": "same search with SMOTE-\u03a6 as the row resampler, so every detector of the cross-family table has a SMOTE cell; reference = archived rb_tuned_trees rows. Run with FINALRUN_RESULTS_DIR=paper/final_run/results_rebuttal_tuned_trees_smote",
+   "priority": 1,
+   "protocol": "P0"
+  }
+ },
+ "code_sha256": {
+  "models/detector.py": "sha256:cd7bfd76e2ecb360",
+  "models/gnn.py": "sha256:6499213940bc2795",
+  "models/new_residual.py": "sha256:6e859516ff4fd9b7",
+  "paper/final_run/launcher.py": "sha256:3da6afabb6a04da4",
+  "paper/final_run/lightgad.py": "sha256:803093bcb3014ef2",
+  "paper/final_run/order_launcher.py": "sha256:e5763ff3da911408",
+  "paper/final_run/runners.py": "sha256:80fb999932f1b699",
+  "samplers/base.py": "sha256:0e88a3a0c8c22129",
+  "samplers/sffs.py": "sha256:a544038b5d4463cd",
+  "samplers/smote.py": "sha256:e943089ae7bf1152",
+  "utils.py": "sha256:e570a052103c1189"
+ },
+ "created": "2026-11-16T14:10:25",
+ "env": {
+  "imblearn": "0.14.2",
+  "numpy": "2.2.6",
+  "python": "3.10.20",
+  "sklearn": "1.7.2",
+  "xgboost": "1.7.6"
+ },
+ "git_commit": "324faa8397729e724a72327a931a2df21588ffcc",
+ "learners": {
+  "apf": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "APF, official code port",
+   "supervised": true
+  },
+  "balanced_rf_phi": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "row",
+   "note": "imblearn BalancedRandomForest, documented defaults",
+   "resolved": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 0,
+    "replacement": true,
+    "sampling_strategy": "all",
+    "verbose": 0,
+    "warm_start": false
+   },
+   "supervised": true
+  },
+  "bwgnn": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "GADBench default config",
+   "resolved": {
+    "drop_rate": 0,
+    "epochs": 200,
+    "lr": 0.01,
+    "metric": "AUPRC",
+    "patience": 50
+   },
+   "supervised": true
+  },
+  "consisgad": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "ConsisGAD, official code port",
+   "supervised": true
+  },
+  "ghrn": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "GHRN, GADBench port",
+   "supervised": true
+  },
+  "godm_upstream": "github.com/kayzliu/godm@bf1e61d9",
+  "graphsage": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "GADBench default config",
+   "resolved": {
+    "drop_rate": 0,
+    "epochs": 200,
+    "injected_override": {
+     "agg": "mean",
+     "dropout_rate": 0.3,
+     "h_feats": 64,
+     "num_layers": 2
+    },
+    "lr": 0.01,
+    "metric": "AUPRC",
+    "patience": 50
+   },
+   "supervised": true
+  },
+  "iforest_phi": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "row",
+   "note": "sklearn IsolationForest on \u03a6; uses NO labels, so it is fitted on every evaluable node (transductive) rather than on the 100 revealed rows",
+   "resolved": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": "auto",
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+   }
+  },
+  "lightgad_plus": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "official LightGAD+ config",
+   "resolved": {
+    "batch_size": 2000,
+    "dims": 200,
+    "learning_rate": 0.2,
+    "max_depth": 12,
+    "n_estimators": 200,
+    "official_datasets": [
+     "amazon",
+     "elliptic",
+     "questions",
+     "reddit",
+     "tfinance",
+     "tolokers",
+     "tsocial",
+     "weibo",
+     "yelp"
+    ],
+    "upstream": "github.com/lxdgogogo/LIGHTGAD@c727e114"
+   },
+   "supervised": true
+  },
+  "mlp_head": {
+   "implemented": true,
+   "kind": "mlp",
+   "lane": "row",
+   "note": "models/frozen_encoder.py FrozenHead: fresh copy of the encoder's own head, trained like the GNN cell (Adam .01, <=200 epochs, val-AUPRC checkpoint)",
+   "supervised": true
+  },
+  "new_residual": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "models/new_residual.py, selected v2 config",
+   "resolved": {
+    "base_score": 0.5,
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "objective": "binary:logistic",
+    "other_keys": "models.new_residual.NewResidual._DEFAULTS",
+    "subsample": 1.0,
+    "tree_method": "hist"
+   },
+   "supervised": true
+  },
+  "new_residual_phi": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "models/new_residual.py NewResidualPhi: SFFS central views replaced by SMOTE-\u03a6 on the difficulty-flagged seeds",
+   "resolved": {
+    "base_score": 0.5,
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "objective": "binary:logistic",
+    "other_keys": "models.new_residual.NewResidualPhi._DEFAULTS",
+    "subsample": 1.0,
+    "tree_method": "hist"
+   },
+   "supervised": true
+  },
+  "new_residual_rf": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "models/new_residual.py NewResidualForest: the XGBoost pipeline supplies the frozen residuals, sources and generated rows; pinned RFGraph is the final learner",
+   "supervised": true
+  },
+  "pcgnn": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "PC-GNN, GADBench port",
+   "supervised": true
+  },
+  "rf_graph": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "row",
+   "note": "pinned GADBench RFGraph defaults",
+   "resolved": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+   },
+   "supervised": true
+  },
+  "rf_graph_tuned": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "RFGraph, GADBench random search on validation",
+   "supervised": true
+  },
+  "spacegnn": {
+   "implemented": true,
+   "kind": "gnn",
+   "lane": "graph",
+   "note": "SpaceGNN, official code port",
+   "supervised": true
+  },
+  "tabpfn_phi": {
+   "implemented": true,
+   "kind": "tfm",
+   "lane": "row",
+   "note": "models/tfm4gad.py TabPFNPhi: TabPFN-v2 in-context on \u03a6, the (resampled) train rows as context; columns typed numeric; needs the tabpfn package",
+   "supervised": true
+  },
+  "tfm4gad": {
+   "implemented": true,
+   "kind": "tfm",
+   "lane": "graph",
+   "note": "TFM4GAD (TabPFN-v2), official code port; in-context, no training; needs the tabpfn package",
+   "supervised": true
+  },
+  "xgb_graph": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "row",
+   "note": "pinned GADBench XGBGraph defaults",
+   "resolved": {
+    "base_score": null,
+    "booster": null,
+    "callbacks": null,
+    "colsample_bylevel": null,
+    "colsample_bynode": null,
+    "colsample_bytree": null,
+    "early_stopping_rounds": null,
+    "enable_categorical": false,
+    "eval_metric": "<function average_precision_score at 0x7e04451225f0>",
+    "feature_types": null,
+    "gamma": null,
+    "gpu_id": null,
+    "grow_policy": null,
+    "importance_type": null,
+    "interaction_constraints": null,
+    "learning_rate": null,
+    "max_bin": null,
+    "max_cat_threshold": null,
+    "max_cat_to_onehot": null,
+    "max_delta_step": null,
+    "max_depth": null,
+    "max_leaves": null,
+    "min_child_weight": null,
+    "missing": NaN,
+    "monotone_constraints": null,
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "num_parallel_tree": null,
+    "objective": "binary:logistic",
+    "predictor": null,
+    "random_state": 0,
+    "reg_alpha": null,
+    "reg_lambda": null,
+    "sampling_method": null,
+    "scale_pos_weight": null,
+    "subsample": null,
+    "tree_method": "gpu_hist",
+    "use_label_encoder": null,
+    "validate_parameters": null,
+    "verbosity": 0
+   },
+   "supervised": true
+  },
+  "xgb_graph_tuned": {
+   "implemented": true,
+   "kind": "tree",
+   "lane": "graph",
+   "note": "XGBGraph, GADBench random search on validation",
+   "supervised": true
+  }
+ },
+ "protocols": {
+  "limited": {
+   "K_MAX": 50,
+   "nested_budgets": true,
+   "test": "evaluable nodes minus a reservoir of 70 anomalies and 160 normals, identical for every k",
+   "train": "k anomalies + 80 normals (permutation prefix)",
+   "val": "20 anomalies + 80 normals, disjoint, identical for every k"
+  },
+  "official_full": "GADBench official masks, columns 0..9",
+  "shared_masks": "masks drawn once per (dataset, protocol kind, k, seed) and reused by every learner and arm",
+  "transductive": "whole graph and all attributes always visible; only labels are hidden"
+ },
+ "representation": "phi = [X || MX || M2X], GIN_noparam(num_layers=2, agg=mean, init_eps=-1) on cuda; raw = X",
+ "seed_rule": "seed_value = 3407 + 10*trial",
+ "total_declared": 32530
+}

@@ -1,0 +1,58 @@
+{
+ "alpha": null,
+ "arm": "smote_h",
+ "best_epoch": 15,
+ "dataset": "questions",
+ "epochs_run": 67,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__questions__bwgnn__smote_h__k20__aNone__bwgnn_h__s8",
+ "learner": "bwgnn",
+ "lr": 0.01,
+ "model": "BWGNN",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 301,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "bwgnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions)",
+ "resampling": {
+  "effective": "smote",
+  "fallback_reason": null,
+  "requested": "smote",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": null,
+    "requested": "smote",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 8,
+ "selection": "validation AUPRC only",
+ "split_hashes": {
+  "test_mask": "852224abb0255f4c2169942c0c6e5dbf0a494347f4cd1facb0dfd4e517e0dbf6",
+  "train_mask": "0e0ee7d05c8c723e615a9b320a3fa385b2f63141d3d3ea71da6dd61f20090079",
+  "val_mask": "5f8950f42ad7e5e0837072a1280a19fb90e5be4b5ba7d6ad51079a2d03b30f6f"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

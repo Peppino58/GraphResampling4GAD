@@ -1,0 +1,65 @@
+{
+ "alpha": null,
+ "arm": "mgs_h",
+ "best_epoch": 7,
+ "dataset": "amazon_computers",
+ "epochs_run": 59,
+ "evaluation_scope": "test",
+ "graph_preprocessing": {
+  "del_ratio": 0.015,
+  "edges_deleted": 7651
+ },
+ "k_pos": 20,
+ "key": "P0__amazon_computers__ghrn__mgs_h__k20__aNone__ghrn_h__s6",
+ "learner": "ghrn",
+ "lr": 0.01,
+ "model": "ghrn",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 767,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "ghrn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions) on the GHRN-pruned graph",
+ "resampling": {
+  "effective": "mgs",
+  "fallback_reason": null,
+  "k_eff": 19,
+  "requested": "mgs",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "mgs",
+    "fallback_reason": null,
+    "k_eff": 19,
+    "requested": "mgs",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 6,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "dataset_default",
+ "split_hashes": {
+  "test_mask": "0cdd2b1ec2c7e94f088d228d577d4e667a67588c9bf48077cb221d9ef4bb55ce",
+  "train_mask": "81fee024e20fa1227ccfe9700529813c342f57ab102b5e7d30bce1f4678e22f6",
+  "val_mask": "b180e25d0d386879f529d17735d92049923b318f853283573730266f956f56b7"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

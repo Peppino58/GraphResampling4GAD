@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 278, in run_trial
+    return run_spacegnn_trial(spec, data, sp, started)
+  File "paper/final_run/run_bwgnn_rq1.py", line 161, in run_spacegnn_trial
+    scores = det.predict(chunks)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "models/spacegnn.py", line 391, in predict
+    probs1, probs2, probs3 = (p.exp()[:, 1] for p in self.model(blocks))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/spacegnn.py", line 269, in forward
+    h1 = self.curvgnnneg(blocks, self.cneg)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/spacegnn.py", line 242, in forward
+    h = self.gnns[i](blocks[0], h, c[i])
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/spacegnn.py", line 199, in forward
+    graph.apply_edges(self.edge_udf(c))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 4700, in apply_edges
+    edata = core.invoke_edge_udf(g, eid, etype, func)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/core.py", line 96, in invoke_edge_udf
+    return func(ebatch)
+  File "models/spacegnn.py", line 178, in weighted_message
+    dist = (src - dst).norm(dim=-1, p=2, keepdim=True)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 246.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 124.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 11.72 GiB memory in use. Process 1738686 has 5.54 GiB memory in use. Process 1738681 has 5.54 GiB memory in use. Process 1738685 has 5.95 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 708.00 MiB memory in use. Process 2043306 has 740.00 MiB memory in use. Process 2043308 has 804.00 MiB memory in use. Process 2043304 has 740.00 MiB memory in use. Process 2043307 has 740.00 MiB memory in use. Process 2043305 has 804.00 MiB memory in use. Process 2043299 has 740.00 MiB memory in use. Process 2043303 has 740.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 11.79 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 3.41 GiB memory in use. Process 2068431 has 4.95 GiB memory in use. Process 2068428 has 9.38 GiB memory in use. Of the allocated memory 2.35 GiB is allocated by PyTorch, and 240.31 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

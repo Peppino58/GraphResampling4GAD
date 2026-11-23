@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 351, in run_trial
+    loss.backward()
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.07 GiB. GPU 0 has a total capacity of 94.97 GiB of which 3.80 GiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 2308159 has 3.03 GiB memory in use. Process 2308147 has 7.39 GiB memory in use. Process 2308156 has 3.18 GiB memory in use. Including non-PyTorch memory, this process has 35.38 GiB memory in use. Process 2308157 has 9.28 GiB memory in use. Process 2308152 has 3.05 GiB memory in use. Process 2308155 has 7.39 GiB memory in use. Process 2308143 has 3.18 GiB memory in use. Process 2308192 has 5.11 GiB memory in use. Process 2308193 has 5.11 GiB memory in use. Process 2308189 has 3.63 GiB memory in use. Process 2308194 has 3.63 GiB memory in use. Of the allocated memory 26.64 GiB is allocated by PyTorch, and 4.90 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

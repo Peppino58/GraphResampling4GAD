@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 278, in run_trial
+    return run_spacegnn_trial(spec, data, sp, started)
+  File "paper/final_run/run_bwgnn_rq1.py", line 114, in run_spacegnn_trial
+    det = SpaceGNNDetector(train_config, {**config, 'config_source': source}, data)
+  File "models/spacegnn.py", line 348, in __init__
+    super().__init__(train_config, model_config, data)
+  File "models/detector.py", line 21, in __init__
+    graph = self.data.graph.to(self.train_config['device'])
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 5714, in to
+    ret._graph = self._graph.copy_to(utils.to_dgl_context(device))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph_index.py", line 255, in copy_to
+    return _CAPI_DGLHeteroCopyTo(self, ctx.device_type, ctx.device_id)
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 227, in dgl._ffi._cy3.core.FuncCall
+  File "dgl/_ffi/_cython/./function.pxi", line 217, in dgl._ffi._cy3.core.FuncCall3
+dgl._ffi.base.DGLError: [23:09:30] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x739649e75864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x739649e7838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x739649cf4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x739649d2e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x739649e471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x739649d3fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x739649d51fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x739649cda93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x73964901d747]
+
+

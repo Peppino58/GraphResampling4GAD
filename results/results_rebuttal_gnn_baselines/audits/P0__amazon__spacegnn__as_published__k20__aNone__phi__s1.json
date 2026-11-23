@@ -1,0 +1,83 @@
+{
+ "alpha": null,
+ "arm": "as_published",
+ "dataset": "amazon",
+ "detector": "SpaceGNNDetector",
+ "detector_audit": {
+  "best_epoch": 7,
+  "config_source": "upstream name.py PARAMETERS['amazon'] over main.py argparse defaults",
+  "curvature_init": {
+   "cneg": [
+    -0.10000000149011612,
+    -0.10000000149011612,
+    -0.10000000149011612
+   ],
+   "cpos": [
+    0.09517932683229446,
+    0.09757553040981293,
+    0.07636268436908722
+   ]
+  },
+  "deviations": [
+   "splits: launcher P0 masks instead of datasets/main.py 50/50 stratified draw",
+   "selection: val AUPRC every epoch (ValidationSelector) instead of val AUROC + macro-F1 at a val-tuned threshold every test_epoch=25 epochs (= last epoch); upstream's val call swaps alpha/beta, here val and test share one scoring",
+   "epoch budget: upstream nepoch=25, engine epochs/patience not applied; 100 P0 train nodes / batch 50 = 2 steps per epoch (upstream: 50 nodes, 1 step)",
+   "evaluation chunked by in-edge budget instead of 50 / 100000-node batches (memory only, eval forward is row-independent up to float rounding)",
+   "device: engine device (upstream code runs on CPU)",
+   "block = to_block(in_subgraph): the sampler's block, deterministic edge order",
+   "RNG: curvature init and batch shuffling from a Generator seeded with train_config['seed']; no global deterministic/cudnn flags",
+   "datasets outside name.py PARAMETERS: declared transfer default"
+  ],
+  "epochs_run": 25,
+  "license": "none shipped upstream",
+  "resolved_config": {
+   "alpha": 0,
+   "batch_size": 50,
+   "beta": 0,
+   "drop_rate": 0.05,
+   "hid_dim": 128,
+   "layer_num": 3,
+   "lr": 0.001,
+   "nepoch": 25,
+   "stdneg": 0,
+   "stdpos": 0.01495435087091941,
+   "test_epoch": 25
+  },
+  "selection": "val AUPRC, first maximum, every epoch",
+  "upstream": "github.com/xydong127/SpaceGNN@921c03ff879b239dab9b319b296fef3bc3bda2d2",
+  "wall_time": 174.07
+ },
+ "evaluation_scope": "test",
+ "fit_time": 174.06715297698975,
+ "k_pos": 20,
+ "key": "P0__amazon__spacegnn__as_published__k20__aNone__phi__s1",
+ "lane": "graph",
+ "learner": "spacegnn",
+ "model_config": {
+  "alpha": 0,
+  "batch_size": 50,
+  "beta": 0,
+  "config_source": "upstream name.py PARAMETERS['amazon'] over main.py argparse defaults",
+  "drop_rate": 0.05,
+  "hid_dim": 128,
+  "in_feats": 25,
+  "layer_num": 3,
+  "lr": 0.001,
+  "nepoch": 25,
+  "random_state": 3417,
+  "stdneg": 0,
+  "stdpos": 0.01495435087091941,
+  "test_epoch": 25
+ },
+ "n_neg": 80,
+ "order": "rb_gnn_baselines",
+ "pos_weight": "repo_default",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "phi",
+ "save_predictions": true,
+ "seed": 1,
+ "seed_value": 3417,
+ "true_test_mask_hash": "sha256:b0838e7bba796979"
+}

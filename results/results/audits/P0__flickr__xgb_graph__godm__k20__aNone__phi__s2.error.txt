@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 433, in run_row_trial
+    return _run_row_trial(spec)
+  File "paper/final_run/runners.py", line 458, in _run_row_trial
+    Xa, ya, weights, audit = _augment_rows(spec, Xtr, ytr, tr_idx)
+  File "paper/final_run/runners.py", line 383, in _augment_rows
+    Xa, ya, extra = ROW_AUGMENTERS[arm.augmenter](spec, Xtr, ytr, tr_idx, target, d)
+  File "paper/final_run/runners.py", line 287, in _generated_rows
+    raise RuntimeError(f"{spec.arm} rows unavailable: {detail}")
+RuntimeError: godm rows unavailable: FileNotFoundError: [Errno 2] No such file or directory: 'ckpt/godm__flickr__limited__k20__n80__s2__aNone_ae.pt'

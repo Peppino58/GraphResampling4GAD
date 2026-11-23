@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 624, in run_row_trial
+    return _run_row_trial(spec)
+  File "paper/final_run/runners.py", line 662, in _run_row_trial
+    model.fit(Xa, ya, sample_weight=weights)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/sklearn.py", line 1490, in fit
+    self._Booster = train(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [15:34:45] ../src/c_api/../data/../common/common.h:46: ../src/c_api/../data/../common/device_helpers.cuh: 154: cudaErrorMemoryAllocation: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4502c3) [0x76dff38502c3]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x455113) [0x76dff3855113]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4554de) [0x76dff38554de]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x48ffe9) [0x76dff388ffe9]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a85f6) [0x76dff38a85f6]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a92b9) [0x76dff38a92b9]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4a9503) [0x76dff38a9503]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2df951) [0x76dff36df951]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ec087) [0x76dff36ec087]
+
+

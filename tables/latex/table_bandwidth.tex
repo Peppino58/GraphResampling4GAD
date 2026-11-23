@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{ROSE at other bandwidths} (\Scarce{20}, AUPRC points over class weighting, 95\% interval). The window of ROSE is multiplied by $s$: $s=1$ is ROSE and $s=0$ is ROS, with the same sources and unit noise in every column. BWGNN: synthetic input nodes (Appendix~\ref{app:input-rose}), $s=0$ not run. Best: the $s$ with the highest mean test AUPRC, chosen per dataset in hindsight (an optimistic upper bound). Bold: interval excludes zero.}
+\label{tab:app-bandwidth}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllllll}\toprule
+Detector & Panel & $s=0$ & $s=0.1$ & $s=0.25$ & $s=0.5$ & $s=1$ & $s=2$ & Best\\\midrule
+\textsc{XGBGraph} & Organic & $-0.02$ $[-0.31,+0.33]$ & $+0.93$ $[-0.05,+2.03]$ & $+0.81$ $[-0.26,+1.97]$ & $+1.08$ $[-0.06,+2.36]$ & $+0.94$ $[-0.33,+2.43]$ & $+0.54$ $[-0.44,+1.61]$ & $\mathbf{+1.58}$ $[+0.47,+2.84]$\\
+ & Injected & $-0.49$ $[-1.33,+0.19]$ & $\mathbf{+4.46}$ $[+2.36,+6.36]$ & $\mathbf{+4.36}$ $[+2.07,+6.27]$ & $\mathbf{+4.92}$ $[+2.37,+7.21]$ & $\mathbf{+5.22}$ $[+2.69,+7.44]$ & $\mathbf{+4.93}$ $[+2.42,+7.07]$ & $\mathbf{+5.78}$ $[+3.63,+7.70]$\\
+\addlinespace[3pt]
+\textsc{RFGraph} & Organic & $+0.23$ $[-0.23,+0.74]$ & $\mathbf{+1.75}$ $[+0.14,+3.58]$ & $+1.83$ $[-0.07,+4.04]$ & $+1.45$ $[-0.56,+3.83]$ & $+0.99$ $[-1.08,+3.42]$ & $+0.45$ $[-1.57,+2.91]$ & $\mathbf{+2.09}$ $[+0.33,+4.18]$\\
+ & Injected & $+0.06$ $[-1.02,+1.17]$ & $\mathbf{+3.73}$ $[+0.46,+7.66]$ & $\mathbf{+3.97}$ $[+0.52,+7.91]$ & $\mathbf{+4.36}$ $[+0.80,+8.35]$ & $\mathbf{+4.40}$ $[+0.48,+8.53]$ & $+3.40$ $[-0.26,+7.18]$ & $\mathbf{+5.70}$ $[+2.71,+9.27]$\\
+\addlinespace[3pt]
+BWGNN & Organic & --- & $+0.11$ $[-1.16,+1.17]$ & $+0.08$ $[-1.30,+0.98]$ & $-0.74$ $[-2.99,+0.72]$ & $-1.17$ $[-3.50,+0.50]$ & $-0.37$ $[-2.54,+1.17]$ & $+0.62$ $[-0.74,+1.65]$\\
+ & Injected & --- & $+0.01$ $[-0.82,+0.76]$ & $-0.46$ $[-1.90,+0.61]$ & $+0.06$ $[-0.67,+0.73]$ & $+0.06$ $[-1.17,+1.08]$ & $-0.13$ $[-2.83,+2.02]$ & $\mathbf{+1.27}$ $[+0.13,+2.43]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

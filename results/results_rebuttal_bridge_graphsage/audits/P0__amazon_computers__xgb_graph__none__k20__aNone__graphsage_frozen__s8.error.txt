@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 624, in run_row_trial
+    return _run_row_trial(spec)
+  File "paper/final_run/runners.py", line 662, in _run_row_trial
+    model.fit(Xa, ya, sample_weight=weights)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/sklearn.py", line 1490, in fit
+    self._Booster = train(
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [15:34:40] ../src/tree/updater_gpu_hist.cu:802: Exception in gpu_hist: [15:34:40] ../src/c_api/../data/../common/device_helpers.cuh:431: Memory allocation error on worker 0: std::bad_alloc: cudaErrorMemoryAllocation: out of memory
+- Free memory: 12713984
+- Requested memory: 33554432
+
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4502c3) [0x780c6f8502c3]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x4555c1) [0x780c6f8555c1]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x11249d) [0x780c6f51249d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x704140) [0x780c6fb04140]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x70d3de) [0x780c6fb0d3de]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x70e38f) [0x780c6fb0e38f]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x719a00) [0x780c6fb19a00]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ace51) [0x780c6f6ace51]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ae9e5) [0x780c6f6ae9e5]
+
+
+
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x6fb533) [0x780c6fafb533]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x719bd7) [0x780c6fb19bd7]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ace51) [0x780c6f6ace51]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2ae9e5) [0x780c6f6ae9e5]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2e0501) [0x780c6f6e0501]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x70) [0x780c6f53c5a0]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(+0xa052) [0x781012480052]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(+0x8925) [0x78101247e925]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/lib-dynload/../../libffi.so.8(ffi_call+0xde) [0x78101247f06e]
+
+

@@ -1,0 +1,130 @@
+{
+ "alpha": null,
+ "arm": "rose",
+ "dataset": "blogcatalog",
+ "detector": "TFM4GADDetector",
+ "detector_audit": {
+  "backbone": "TabPFN-v2 classifier",
+  "best_epoch": null,
+  "checkpoint_sha256": "f65a35685aeef42e31b796d9bfa34e68d6fc780bc98e7bff7763802964cf435f",
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (blogcatalog has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "context": {
+   "effective": "rose",
+   "fallback_reason": null,
+   "k_eff": null,
+   "n_inferred_categorical": 0,
+   "n_pos_post": 80,
+   "n_rows_post": 160,
+   "n_rows_pre": 100,
+   "requested": "rose",
+   "resampler": "rose",
+   "shrinkage": 1.0
+  },
+  "epochs_run": 0,
+  "license": "README states Apache-2.0, no LICENSE file; weights: Prior Labs License 1.1 (Apache-2.0 + attribution)",
+  "max_features_per_estimator": 500,
+  "n_estimators": 8,
+  "peak_gpu_mem_mb": 706.2666015625,
+  "raw_dim": 8189,
+  "resolved_config": {
+   "augmentation": {
+    "degree": {
+     "enable": true,
+     "log": true
+    },
+    "enable": true,
+    "laplacian_pe": {
+     "approx_method": "randomized_svd",
+     "approx_threshold": 100000,
+     "enable": true,
+     "k": 16
+    },
+    "neighbor": {
+     "agg": "mean",
+     "enable": true,
+     "num_layers": 2,
+     "sc": false,
+     "type": "bwgnn"
+    },
+    "pagerank": {
+     "alpha": 0.85,
+     "enable": true,
+     "log": true,
+     "max_iterations": 100,
+     "tol": 1e-06
+    }
+   },
+   "batch_size": 2048,
+   "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (blogcatalog has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+   "feat_trans": "no",
+   "model_ckpt": "tabpfn-v2-classifier.ckpt",
+   "n_anomalies": 20,
+   "pos_weight": "none",
+   "random_state": 3447,
+   "resampler": "rose"
+  },
+  "selection": "none (in-context, no epochs); validation scored for reporting",
+  "softmax_temperature": 0.9,
+  "table_dim": 24585,
+  "table_time_s": 1.8002030849456787,
+  "tabpfn_version": "6.0.6",
+  "upstream": "github.com/Cloudy1225/TFM4GAD@4bb8a5147a8589fe775ea8aa610d0e5a18ab0614",
+  "wall_time_s": 34.3404541015625,
+  "wide_table_subsampling": true
+ },
+ "evaluation_scope": "test",
+ "fit_time": 34.38076710700989,
+ "k_pos": 20,
+ "key": "P0__blogcatalog__tfm4gad__rose__k20__aNone__phi__s4",
+ "lane": "graph",
+ "learner": "tfm4gad",
+ "model_config": {
+  "augmentation": {
+   "degree": {
+    "enable": true,
+    "log": true
+   },
+   "enable": true,
+   "laplacian_pe": {
+    "approx_method": "randomized_svd",
+    "approx_threshold": 100000,
+    "enable": true,
+    "k": 16
+   },
+   "neighbor": {
+    "agg": "mean",
+    "enable": true,
+    "num_layers": 2,
+    "sc": false,
+    "type": "bwgnn"
+   },
+   "pagerank": {
+    "alpha": 0.85,
+    "enable": true,
+    "log": true,
+    "max_iterations": 100,
+    "tol": 1e-06
+   }
+  },
+  "batch_size": 2048,
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (blogcatalog has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "feat_trans": "no",
+  "in_feats": 8189,
+  "model_ckpt": "tabpfn-v2-classifier.ckpt",
+  "n_anomalies": 20,
+  "pos_weight": "none",
+  "random_state": 3447,
+  "resampler": "rose"
+ },
+ "n_neg": 80,
+ "order": "rb_tfm4gad_resampling",
+ "pos_weight": "none",
+ "priority": 2,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "phi",
+ "save_predictions": true,
+ "seed": 4,
+ "seed_value": 3447,
+ "true_test_mask_hash": "sha256:8efee87f83a76241"
+}

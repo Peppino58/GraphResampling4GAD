@@ -1,0 +1,64 @@
+{
+ "alpha": null,
+ "arm": "ros",
+ "best_epoch": 189,
+ "dataset": "reddit",
+ "epochs_run": 200,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__reddit__gatv2__ros__k20__aNone__gatv2_h__s2",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 64,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "effective": "ros",
+  "fallback_reason": null,
+  "requested": "ros",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "ros",
+    "fallback_reason": null,
+    "requested": "ros",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 2,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "224e990156f48ea0fe564dbcb8d151e12a975838b88faab3add7c4ce219ca2d2",
+  "train_mask": "918db36f383921370905069afa13261367bb1d4a1d9b11bb5664f97b95054966",
+  "val_mask": "d3f0f7c8a47cf2acaeff1c2cbd55f89af20e6cb168fab836f6a6e5fb06d39372"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

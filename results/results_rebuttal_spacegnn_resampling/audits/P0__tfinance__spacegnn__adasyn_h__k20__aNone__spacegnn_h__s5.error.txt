@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 278, in run_trial
+    return run_spacegnn_trial(spec, data, sp, started)
+  File "paper/final_run/run_bwgnn_rq1.py", line 147, in run_spacegnn_trial
+    h, y = embed(tower, blocks, c), yb
+  File "paper/final_run/run_bwgnn_rq1.py", line 123, in embed
+    h = tower.act(tower.bns[i](tower.gnns[i](blocks[0], h, c[i])))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/spacegnn.py", line 199, in forward
+    graph.apply_edges(self.edge_udf(c))
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 4700, in apply_edges
+    edata = core.invoke_edge_udf(g, eid, etype, func)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/core.py", line 96, in invoke_edge_udf
+    return func(ebatch)
+  File "models/spacegnn.py", line 182, in weighted_message
+    msg = torch.cat([coef * src + src, dst], dim=-1)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 36.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 31.38 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 2048136 has 13.45 GiB memory in use. Process 2048135 has 13.09 GiB memory in use. Process 2048137 has 11.79 GiB memory in use. Process 2048132 has 17.79 GiB memory in use. Process 2068432 has 5.05 GiB memory in use. Process 2068431 has 5.04 GiB memory in use. Process 2068428 has 5.42 GiB memory in use. Process 2111274 has 786.00 MiB memory in use. Process 2111275 has 786.00 MiB memory in use. Process 2111271 has 786.00 MiB memory in use. Process 2112222 has 6.21 GiB memory in use. Process 2112221 has 6.14 GiB memory in use. Including non-PyTorch memory, this process has 6.83 GiB memory in use. Of the allocated memory 4.03 GiB is allocated by PyTorch, and 216.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

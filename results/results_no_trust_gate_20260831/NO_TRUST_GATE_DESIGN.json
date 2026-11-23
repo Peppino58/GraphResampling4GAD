@@ -1,0 +1,183 @@
+{
+  "context_gate": false,
+  "orders": {
+    "no_gate_discovery": {
+      "cells": [
+        {
+          "arm": "residual_identity",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "current_fill",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "strict_no_fill",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "matched_reignition_d2_exact",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "eligible_first_reignition_d2",
+          "learner": "new_residual"
+        }
+      ],
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn"
+      ],
+      "evaluation_scope": "validation_only",
+      "fits": 400,
+      "protocol": "P0"
+    },
+    "no_gate_p0_auxiliary": {
+      "cells": [
+        {
+          "arm": "none",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "none",
+          "learner": "new_residual_phi"
+        }
+      ],
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "evaluation_scope": "test",
+      "fits": 340,
+      "protocol": "P0"
+    },
+    "no_gate_p0_rungs": {
+      "cells": [
+        {
+          "arm": "strict_no_fill",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "matched_reignition_d2_exact",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "eligible_first_reignition_d2",
+          "learner": "new_residual"
+        }
+      ],
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "evaluation_scope": "test",
+      "fits": 510,
+      "protocol": "P0"
+    },
+    "no_gate_pfull_rungs": {
+      "cells": [
+        {
+          "arm": "strict_no_fill",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "matched_reignition_d2_exact",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "eligible_first_reignition_d2",
+          "learner": "new_residual"
+        }
+      ],
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "evaluation_scope": "test",
+      "fits": 510,
+      "protocol": "Pfull"
+    },
+    "no_gate_pk_rungs": {
+      "cells": [
+        {
+          "arm": "strict_no_fill",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "matched_reignition_d2_exact",
+          "learner": "new_residual"
+        },
+        {
+          "arm": "eligible_first_reignition_d2",
+          "learner": "new_residual"
+        }
+      ],
+      "datasets": [
+        "cora",
+        "flickr",
+        "coauthor_cs",
+        "weibo",
+        "fdcompcn",
+        "tfinance"
+      ],
+      "evaluation_scope": "test",
+      "fits": 540,
+      "protocol": "Pk"
+    }
+  },
+  "purpose": "LoG 2026 post-rebuttal no-trust-gate replacement runs",
+  "representation": "bit-identical cached canonical Phi for original rows",
+  "representation_gate": false,
+  "total_fits": 2300
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 546, in run_graph_trial
+    return _run_graph_trial(spec, holder)
+  File "paper/final_run/runners.py", line 567, in _run_graph_trial
+    return _run_lightgad_plus(spec, data, sp, t0)
+  File "paper/final_run/runners.py", line 651, in _run_lightgad_plus
+    scores, det, dims = run_lightgad_plus(g, train_idx, test_idx, config)
+  File "paper/final_run/lightgad.py", line 323, in run_lightgad_plus
+    res = detector.inference(sub_g)
+  File "paper/final_run/lightgad.py", line 244, in inference
+    homo = self.homo_edge / self.all_edge
+ZeroDivisionError: division by zero

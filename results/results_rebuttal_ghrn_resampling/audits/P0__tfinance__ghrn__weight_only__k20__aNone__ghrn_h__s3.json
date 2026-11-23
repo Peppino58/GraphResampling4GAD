@@ -1,0 +1,50 @@
+{
+ "alpha": null,
+ "arm": "weight_only",
+ "best_epoch": 43,
+ "dataset": "tfinance",
+ "epochs_run": 95,
+ "evaluation_scope": "test",
+ "graph_preprocessing": {
+  "del_ratio": 0.015,
+  "edges_deleted": 637266
+ },
+ "k_pos": 20,
+ "key": "P0__tfinance__ghrn__weight_only__k20__aNone__ghrn_h__s3",
+ "learner": "ghrn",
+ "lr": 0.01,
+ "model": "ghrn",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 10,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "ghrn_rq1_static",
+ "pos_weight": "auto",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions) on the GHRN-pruned graph",
+ "resampling": {
+  "rows_added": 0
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 3,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "dataset_default",
+ "split_hashes": {
+  "test_mask": "389754911aacbf2e105629b8193eb2e40de02b5853969e671b05f2bfc447a7e0",
+  "train_mask": "06cb87d6f9947c5d4c0d2415ef472a97d4394907146cd7971f6f59a33aea5ffc",
+  "val_mask": "447f736d8ba79a8915fd1f3781334638e84d7974347c76d7f4030e745e3d82e9"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

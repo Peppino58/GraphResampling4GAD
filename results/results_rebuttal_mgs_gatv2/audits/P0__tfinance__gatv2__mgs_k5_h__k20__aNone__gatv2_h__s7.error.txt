@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 334, in run_trial
+    h = model.encode(graph)
+  File "models/gatv2_resampling.py", line 36, in encode
+    h = layer(graph, h).flatten(1)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/nn/pytorch/conv/gatv2conv.py", line 312, in forward
+    (e * self.attn).sum(dim=-1).unsqueeze(dim=2)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.07 GiB. GPU 0 has a total capacity of 94.97 GiB of which 3.20 GiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 2308159 has 3.03 GiB memory in use. Process 2308147 has 7.37 GiB memory in use. Process 2308156 has 3.18 GiB memory in use. Process 2308144 has 32.41 GiB memory in use. Including non-PyTorch memory, this process has 12.87 GiB memory in use. Process 2308152 has 3.06 GiB memory in use. Process 2308155 has 7.39 GiB memory in use. Process 2308143 has 3.16 GiB memory in use. Process 2308192 has 5.11 GiB memory in use. Process 2308193 has 5.11 GiB memory in use. Process 2308189 has 3.63 GiB memory in use. Process 2308194 has 3.63 GiB memory in use. Of the allocated memory 10.16 GiB is allocated by PyTorch, and 19.84 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

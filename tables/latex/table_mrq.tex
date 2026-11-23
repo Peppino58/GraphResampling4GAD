@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{MRQ star views} (\Scarce{20}, paired differences in AUPRC points, 95\% interval; exploratory). The view of a labelled anomaly is the anomaly with the one-hop neighbours kept by UniGAD's MRQ sampler; 60 views to parity, the 20 distinct ones three times. Ref.: the reference of the detector (class weighting; unresampled context for TabPFN). ROS: the same anomalies copied with their full neighbourhood (trees and TabPFN: rows of $\Phi$; GNNs: hidden representation). Island views: forest-fire views, not run in GHRN. Swaps and cliques: the eight injected benchmarks with type labels.}
+\label{tab:app-mrq}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}\toprule
+Detector & MRQ views minus & Organic (8) & Injected (9) & Swaps (8) & Cliques (8)\\\midrule
+TabPFN on $\Phi$ & Ref. & $-1.04$ $[-3.51,+0.91]$ & $\mathbf{-5.99}$ $[-10.44,-2.13]$ & $+0.96$ $[-0.33,+2.53]$ & $\mathbf{-11.08}$ $[-19.91,-3.63]$\\
+ & ROS & $+0.25$ $[-1.05,+1.36]$ & $\mathbf{-6.12}$ $[-11.86,-0.68]$ & $\mathbf{+3.74}$ $[+0.67,+7.59]$ & $\mathbf{-12.35}$ $[-21.29,-4.70]$\\
+ & Island views & $-0.15$ $[-0.92,+0.50]$ & $-4.49$ $[-10.91,+0.85]$ & $+0.08$ $[-3.31,+3.27]$ & $\mathbf{-8.49}$ $[-18.74,-0.17]$\\
+\addlinespace[3pt]
+\textsc{RFGraph}, default & Ref. & $\mathbf{-1.81}$ $[-4.06,-0.18]$ & $\mathbf{-12.84}$ $[-20.72,-5.96]$ & $\mathbf{+1.04}$ $[+0.01,+2.27]$ & $\mathbf{-24.58}$ $[-40.75,-10.25]$\\
+ & ROS & $\mathbf{-2.04}$ $[-4.48,-0.38]$ & $\mathbf{-12.90}$ $[-20.66,-5.97]$ & $+0.95$ $[-0.21,+2.41]$ & $\mathbf{-24.10}$ $[-39.85,-10.12]$\\
+ & Island views & $\mathbf{-1.06}$ $[-1.91,-0.29]$ & $\mathbf{-9.91}$ $[-19.03,-2.56]$ & $-1.66$ $[-4.14,+0.27]$ & $\mathbf{-18.08}$ $[-36.68,-3.41]$\\
+\addlinespace[3pt]
+\textsc{XGBGraph}, default & Ref. & $-1.25$ $[-3.56,+0.37]$ & $\mathbf{-7.29}$ $[-12.84,-2.72]$ & $+0.55$ $[-0.51,+1.59]$ & $\mathbf{-14.64}$ $[-26.71,-4.44]$\\
+ & ROS & $-1.24$ $[-3.75,+0.57]$ & $\mathbf{-6.80}$ $[-11.73,-2.59]$ & $+0.67$ $[-0.23,+1.74]$ & $\mathbf{-13.85}$ $[-24.69,-4.36]$\\
+ & Island views & $-0.67$ $[-1.49,+0.03]$ & $\mathbf{-5.81}$ $[-11.48,-1.08]$ & $-0.32$ $[-1.87,+1.25]$ & $\mathbf{-11.61}$ $[-23.17,-2.01]$\\
+\addlinespace[3pt]
+GHRN & Ref. & $-0.24$ $[-1.57,+1.21]$ & $-0.36$ $[-1.37,+0.76]$ & $-0.67$ $[-2.61,+1.37]$ & $-0.21$ $[-0.84,+0.24]$\\
+ & ROS & $+1.02$ $[-0.65,+3.28]$ & $-0.15$ $[-1.29,+1.11]$ & $-0.03$ $[-2.13,+2.30]$ & $-0.33$ $[-1.00,+0.19]$\\
+ & Island views & --- & --- & --- & ---\\
+\addlinespace[3pt]
+BWGNN & Ref. & $-0.61$ $[-2.65,+0.93]$ & $+0.05$ $[-0.97,+1.13]$ & $+0.26$ $[-1.64,+2.30]$ & $-0.49$ $[-1.35,+0.10]$\\
+ & ROS & $-0.15$ $[-2.19,+1.53]$ & $+0.06$ $[-0.99,+1.20]$ & $+0.25$ $[-1.84,+2.44]$ & $-0.47$ $[-1.16,+0.09]$\\
+ & Island views & $-0.18$ $[-1.80,+1.23]$ & $+2.39$ $[-0.18,+5.62]$ & $\mathbf{+5.40}$ $[+0.11,+12.11]$ & $-0.34$ $[-0.95,+0.10]$\\
+\addlinespace[3pt]
+GATv2 & Ref. & $-0.05$ $[-1.61,+1.38]$ & $\mathbf{-1.23}$ $[-2.30,-0.14]$ & $-0.31$ $[-2.23,+1.65]$ & $\mathbf{-1.62}$ $[-3.39,-0.33]$\\
+ & ROS & $+0.74$ $[-0.56,+2.19]$ & $-0.77$ $[-1.98,+0.48]$ & $+0.59$ $[-1.57,+2.92]$ & $\mathbf{-1.51}$ $[-2.98,-0.39]$\\
+ & Island views & $-0.76$ $[-3.44,+1.15]$ & $-0.14$ $[-1.61,+1.63]$ & $+1.38$ $[-1.48,+4.81]$ & $\mathbf{-1.13}$ $[-2.63,-0.09]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

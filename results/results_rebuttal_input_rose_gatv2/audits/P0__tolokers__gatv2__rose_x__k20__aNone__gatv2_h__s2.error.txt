@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "paper/final_run/run_bwgnn_rq1.py", line 302, in run_trial
+    graph, new_ids, aug_audit = input_rose_graph(graph, train_ids, spec.seed_value)
+  File "paper/final_run/run_bwgnn_rq1.py", line 60, in input_rose_graph
+    out = dgl.add_nodes(graph, len(sources), {
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/transforms/functional.py", line 1636, in add_nodes
+    g.add_nodes(num, data=data, ntype=ntype)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 403, in add_nodes
+    u, v = self.edges(form="uv", order="eid", etype=c_etype)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/view.py", line 179, in __call__
+    return self._graph.all_edges(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph.py", line 3591, in all_edges
+    src, dst, eid = self._graph.edges(self.get_etype_id(etype), order)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/dgl/heterograph_index.py", line 696, in edges
+    edge_array = _CAPI_DGLHeteroEdges(self, int(etype), order)
+  File "dgl/_ffi/_cython/./function.pxi", line 295, in dgl._ffi._cy3.core.FunctionBase.__call__
+  File "dgl/_ffi/_cython/./function.pxi", line 227, in dgl._ffi._cy3.core.FuncCall
+  File "dgl/_ffi/_cython/./function.pxi", line 217, in dgl._ffi._cy3.core.FuncCall3
+dgl._ffi.base.DGLError: [22:43:52] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, int>(int, int, DGLContext)+0x1ae) [0x7a52a729a23e]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x23d) [0x7a52a6b9da0d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+

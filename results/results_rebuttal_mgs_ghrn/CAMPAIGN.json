@@ -1,0 +1,67 @@
+{
+  "learner": "ghrn",
+  "datasets": [
+    "reddit",
+    "weibo",
+    "amazon",
+    "yelp",
+    "tfinance",
+    "tolokers",
+    "questions",
+    "fdcompcn",
+    "cora",
+    "citeseer",
+    "blogcatalog",
+    "flickr",
+    "acm",
+    "pubmed",
+    "amazon_photo",
+    "amazon_computers",
+    "coauthor_cs"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "arms": [
+    "weight_only",
+    "none",
+    "ros",
+    "rose",
+    "smote_h",
+    "adasyn_h",
+    "rose_x",
+    "mgs_h",
+    "mgs_k5_h"
+  ],
+  "phases": [
+    [
+      "weight_only",
+      "none",
+      "ros",
+      "rose",
+      "smote_h",
+      "adasyn_h",
+      "rose_x",
+      "mgs_h",
+      "mgs_k5_h"
+    ]
+  ],
+  "expected_fits": 1530,
+  "protocol": "P0: 20 positives, 80 negatives; existing shared masks",
+  "adaptive": "deferred: current R1/R2/R3 require boosting-specific mass and continuation",
+  "sources": {
+    "models/gadbench_baselines.py": "5b4a3c0007d02d3b48a4ac5357ad1166cd71c2ea87f009954bfa741f384610cb",
+    "paper/final_run/run_bwgnn_rq1.py": "340f0a6ef0fb790bd52fa39237815f6dbbe0c0a2221ff33a8e9515f3fd5f337f",
+    "paper/final_run/run_ghrn_rq1.py": "0bbbe57ff290e24caf3a48becd64b176881201077a199e9fdddd5370e9a78535",
+    "models/bwgnn_resampling.py": "a461762ff0cf5d4a3492ff8f82dde3b37603fddac2f75b00c7d965991ae6f6e9"
+  }
+}

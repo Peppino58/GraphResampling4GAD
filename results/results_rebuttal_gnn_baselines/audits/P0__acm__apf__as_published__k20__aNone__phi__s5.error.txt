@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "paper/final_run/runners.py", line 740, in run_graph_trial
+    return _run_graph_trial(spec, holder)
+  File "paper/final_run/runners.py", line 782, in _run_graph_trial
+    test_score = detector.train()
+  File "models/apf.py", line 594, in train
+    model, pt_audit = self.pretrain(g, g_mrq, features, conf)
+  File "models/apf.py", line 554, in pretrain
+    loss_low = model(g, g_mrq, features, lowpass=True)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/apf.py", line 439, in forward
+    neg_z = self.encoder(g, self.corruption(x), lowpass=lowpass)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/apf.py", line 390, in forward
+    x = self.prop(g, x, lowpass=lowpass)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$CONDA_PREFIX/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "models/apf.py", line 352, in forward
+    out = coe[0] / 2 * Tx_0 + coe[1] * Tx_1
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 526.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 442.00 MiB is free. Process 3682146 has 83.80 GiB memory in use. Process 625342 has 3.62 GiB memory in use. Process 625345 has 2.32 GiB memory in use. Including non-PyTorch memory, this process has 4.76 GiB memory in use. Of the allocated memory 3.60 GiB is allocated by PyTorch, and 527.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Paired margins over six GNN detectors} (\Scarce{20}, AUPRC points, 95\% interval). Class-weighted \textsc{RFGraph} at its default and tuned configuration, and TFM4GAD, minus each GNN at its published or default configuration. The GNNs were not tuned.}
+\label{tab:app-margins}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}\toprule
+& \multicolumn{2}{c}{\textsc{RFGraph}, default} & \multicolumn{2}{c}{\textsc{RFGraph}, tuned} & \multicolumn{2}{c}{TFM4GAD}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Minus & Organic (8) & All 17 & Organic (8) & All 17 & Organic (8) & All 17\\\midrule
+BWGNN & $+3.6$ $[-2.3,+9.9]$ & $+3.3$ $[-5.5,+12.7]$ & $\mathbf{+6.9}$ $[+2.2,+12.1]$ & $+6.7$ $[-1.5,+15.9]$ & $\mathbf{+8.4}$ $[+3.7,+13.2]$ & $\mathbf{+9.1}$ $[+2.7,+16.5]$\\
+GraphSAGE & $\mathbf{+17.6}$ $[+4.9,+34.9]$ & $\mathbf{+11.0}$ $[+0.8,+22.3]$ & $\mathbf{+20.8}$ $[+6.6,+38.1]$ & $\mathbf{+14.4}$ $[+4.2,+25.7]$ & $\mathbf{+22.3}$ $[+7.7,+39.6]$ & $\mathbf{+16.7}$ $[+7.5,+27.1]$\\
+GHRN & $+3.6$ $[-2.5,+9.7]$ & $+3.5$ $[-5.3,+12.9]$ & $\mathbf{+6.9}$ $[+2.4,+11.9]$ & $+6.9$ $[-1.2,+16.0]$ & $\mathbf{+8.4}$ $[+3.7,+13.2]$ & $\mathbf{+9.3}$ $[+2.9,+16.7]$\\
+PC-GNN & $+6.6$ $[-1.3,+15.7]$ & $\mathbf{+8.5}$ $[+0.4,+17.6]$ & $\mathbf{+9.9}$ $[+3.5,+17.7]$ & $\mathbf{+11.9}$ $[+4.3,+20.7]$ & $\mathbf{+11.4}$ $[+4.6,+19.2]$ & $\mathbf{+14.3}$ $[+7.4,+22.0]$\\
+SpaceGNN & $+1.4$ $[-3.3,+6.1]$ & $+5.4$ $[-0.1,+11.4]$ & $\mathbf{+4.7}$ $[+1.5,+8.8]$ & $\mathbf{+8.8}$ $[+3.9,+14.5]$ & $\mathbf{+6.2}$ $[+2.6,+10.0]$ & $\mathbf{+11.2}$ $[+6.5,+16.3]$\\
+ConsisGAD & $+3.7$ $[-3.0,+11.1]$ & $\mathbf{+7.3}$ $[+0.7,+14.4]$ & $\mathbf{+7.0}$ $[+1.0,+14.9]$ & $\mathbf{+10.7}$ $[+4.6,+17.6]$ & $\mathbf{+8.5}$ $[+2.1,+17.2]$ & $\mathbf{+13.1}$ $[+7.6,+19.3]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

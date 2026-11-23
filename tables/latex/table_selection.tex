@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Selecting the strategy on validation data} (\Scarce{20}). Test AUPRC gain, over always using the reference, of the strategy with the best validation AUPRC in each split; 95\% interval, bold when it excludes zero. Pair: reference or ROSE; All: the $n$ strategies of Tables~\ref{tab:cross-family} and \ref{tab:app-cross-family-other} available for the detector (ROSE on $X$ and MGS excluded). Oracle: mean gain on the organic panel when each benchmark uses the strategy with the best mean test AUPRC over its ten splits; fixed per benchmark, so per-split selection can exceed it.}
+\label{tab:app-selection}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllrrlll}\toprule
+& \multicolumn{3}{c}{Pair} & & \multicolumn{3}{c}{All}\\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Detector & Organic & Oracle & Injected & $n$ & Organic & Oracle & Injected\\\midrule
+TFM4GAD & $+0.08$ $[-0.35,+0.54]$ & $+0.24$ & $+0.60$ $[-0.67,+1.99]$ & 3 & $-0.03$ $[-0.58,+0.54]$ & $+0.52$ & $\mathbf{+2.65}$ $[+0.79,+5.25]$\\
+TabPFN on $\Phi$ & $+0.24$ $[-0.44,+1.08]$ & $+0.65$ & $\mathbf{+2.22}$ $[+1.02,+3.67]$ & 6 & $+0.34$ $[-0.54,+1.30]$ & $+0.99$ & $\mathbf{+3.14}$ $[+1.42,+4.87]$\\
+\textsc{RFGraph}, tuned & $-0.26$ $[-1.20,+0.51]$ & $+0.40$ & $+1.41$ $[-0.81,+3.94]$ & 5 & $-0.09$ $[-0.76,+0.60]$ & $+0.76$ & $+1.91$ $[-0.44,+4.51]$\\
+\textsc{XGBGraph}, tuned & $+0.60$ $[-0.19,+1.46]$ & $+1.07$ & $\mathbf{+1.66}$ $[+0.06,+3.63]$ & 5 & $+0.61$ $[-0.14,+1.49]$ & $+1.40$ & $+1.36$ $[-0.19,+3.15]$\\
+\textsc{RFGraph}, default & $+1.38$ $[-0.21,+3.52]$ & $+1.73$ & $\mathbf{+4.24}$ $[+1.17,+7.94]$ & 8 & $+1.65$ $[-0.12,+3.77]$ & $+2.25$ & $\mathbf{+4.62}$ $[+2.00,+7.71]$\\
+\textsc{XGBGraph}, default & $\mathbf{+1.19}$ $[+0.03,+2.60]$ & $+1.18$ & $\mathbf{+4.71}$ $[+2.97,+6.55]$ & 8 & $\mathbf{+1.05}$ $[+0.15,+2.14]$ & $+1.52$ & $\mathbf{+4.91}$ $[+2.93,+7.02]$\\
+SpaceGNN & $-0.05$ $[-0.55,+0.35]$ & $+0.08$ & $\mathbf{+0.89}$ $[+0.29,+1.59]$ & 6 & $+0.27$ $[-0.28,+0.86]$ & $+0.46$ & $\mathbf{+1.14}$ $[+0.27,+2.14]$\\
+GHRN & $-0.28$ $[-1.29,+0.41]$ & $+0.06$ & $+0.52$ $[-0.04,+1.15]$ & 6 & $-0.34$ $[-1.93,+1.09]$ & $+0.34$ & $+0.54$ $[-0.49,+1.43]$\\
+BWGNN & $+0.19$ $[-0.36,+0.83]$ & $+0.22$ & $+0.31$ $[-0.16,+0.89]$ & 8 & $+0.17$ $[-1.25,+1.39]$ & $+0.57$ & $+0.17$ $[-0.82,+1.04]$\\
+GATv2 & $+0.87$ $[-0.04,+1.98]$ & $+0.09$ & $-0.08$ $[-0.86,+0.70]$ & 8 & $\mathbf{+2.55}$ $[+0.44,+5.48]$ & $+1.29$ & $+0.76$ $[-0.67,+2.20]$\\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

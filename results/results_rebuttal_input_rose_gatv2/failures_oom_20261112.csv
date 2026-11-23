@@ -1,0 +1,272 @@
+key,order,protocol,dataset,learner,arm,seed,error
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s1,gatv2_rq1_static,P0,amazon,gatv2,rose_x,1,"DGLError: [22:43:29] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x7a52a6b9c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x7a52a72b2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x7a52a6bc217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x7a52a72b629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x7a52a6bb553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x7a52a6c053c9]
+
+"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s2,gatv2_rq1_static,P0,amazon,gatv2,rose_x,2,"DGLError: [22:43:29] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x7a52a729a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s3,gatv2_rq1_static,P0,amazon,gatv2,rose_x,3,"DGLError: [22:43:30] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x7a52a6b9c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x80) [0x7a52a72b2860]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x7a52a6bc217a]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x7a52a72b629c]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort_(dgl::aten::COOMatrix*, bool)+0x3ab) [0x7a52a6bb553b]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::COOSort(dgl::aten::COOMatrix, bool)+0x469) [0x7a52a6c053c9]
+
+"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s4,gatv2_rq1_static,P0,amazon,gatv2,rose_x,4,"DGLError: [22:43:30] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x7a52a729a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s5,gatv2_rq1_static,P0,amazon,gatv2,rose_x,5,"OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 392.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.46 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 1.55 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 2.22 GiB memory in use. Of the allocated memory 1.28 GiB is allocated by PyTorch, and 22.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s6,gatv2_rq1_static,P0,amazon,gatv2,rose_x,6,"OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 790.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.46 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 1.16 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.22 GiB memory in use. Of the allocated memory 225.77 MiB is allocated by PyTorch, and 22.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s7,gatv2_rq1_static,P0,amazon,gatv2,rose_x,7,"OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 804.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.43 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.29 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 680.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 680.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 1.29 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 2.15 GiB memory in use. Of the allocated memory 225.16 MiB is allocated by PyTorch, and 1.01 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s8,gatv2_rq1_static,P0,amazon,gatv2,rose_x,8,"OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 920.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.43 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 680.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 1.16 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.15 GiB memory in use. Of the allocated memory 225.77 MiB is allocated by PyTorch, and 22.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__amazon__gatv2__rose_x__k20__aNone__gatv2_h__s9,gatv2_rq1_static,P0,amazon,gatv2,rose_x,9,"OutOfMemoryError: CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 94.97 GiB of which 768.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.45 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 1.27 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 2.15 GiB memory in use. Of the allocated memory 225.12 MiB is allocated by PyTorch, and 1.01 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s0,gatv2_rq1_static,P0,yelp,gatv2,rose_x,0,"OutOfMemoryError: CUDA out of memory. Tried to allocate 948.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 882.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.46 GiB memory in use. Process 1738686 has 8.30 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 1.14 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.14 GiB memory in use. Of the allocated memory 215.69 MiB is allocated by PyTorch, and 28.31 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s1,gatv2_rq1_static,P0,yelp,gatv2,rose_x,1,"OutOfMemoryError: CUDA out of memory. Tried to allocate 946.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 904.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.46 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 648.00 MiB memory in use. Process 2043304 has 648.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 1.26 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 2.14 GiB memory in use. Of the allocated memory 1.13 GiB is allocated by PyTorch, and 104.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s2,gatv2_rq1_static,P0,yelp,gatv2,rose_x,2,"OutOfMemoryError: CUDA out of memory. Tried to allocate 946.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 14.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 9.46 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 680.00 MiB memory in use. Process 2043304 has 680.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 2.06 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.14 GiB memory in use. Of the allocated memory 1.14 GiB is allocated by PyTorch, and 19.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s3,gatv2_rq1_static,P0,yelp,gatv2,rose_x,3,"OutOfMemoryError: CUDA out of memory. Tried to allocate 948.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 154.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 8.20 GiB memory in use. Process 1738686 has 8.30 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Process 2057123 has 2.18 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Including non-PyTorch memory, this process has 3.07 GiB memory in use. Of the allocated memory 2.06 GiB is allocated by PyTorch, and 106.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s5,gatv2_rq1_static,P0,yelp,gatv2,rose_x,5,"DGLError: [22:43:45] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x7a52a6b9c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x97) [0x7a52a729a307]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+
+"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s4,gatv2_rq1_static,P0,yelp,gatv2,rose_x,4,"OutOfMemoryError: CUDA out of memory. Tried to allocate 948.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 382.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 8.21 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.47 GiB memory in use. Process 1738685 has 8.29 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 712.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 2.06 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.95 GiB memory in use. Of the allocated memory 216.57 MiB is allocated by PyTorch, and 965.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s6,gatv2_rq1_static,P0,yelp,gatv2,rose_x,6,"DGLError: [22:43:46] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x7a52a729a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s8,gatv2_rq1_static,P0,yelp,gatv2,rose_x,8,"DGLError: [22:43:46] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::NewIdArray(long, DGLContext, unsigned char)+0x72) [0x7a52a6b9c8c2]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x97) [0x7a52a729a307]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(std::pair<dgl::runtime::NDArray, dgl::runtime::NDArray> dgl::aten::impl::Sort<(DGLDeviceType)2, long>(dgl::runtime::NDArray, int)+0x53) [0x7a52a72b2833]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Sort(dgl::runtime::NDArray, int)+0x48a) [0x7a52a6bc217a]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(void dgl::aten::impl::COOSort_<(DGLDeviceType)2, long>(dgl::aten::COOMatrix*, bool)+0x38c) [0x7a52a72b629c]
+
+"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s9,gatv2_rq1_static,P0,yelp,gatv2,rose_x,9,"DGLError: [22:43:46] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, long>(long, long, DGLContext)+0x1b2) [0x7a52a729a422]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x1bd) [0x7a52a6b9d98d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s0,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,0,"DGLError: [22:43:47] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x1f3) [0x7a52a72471b3]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__yelp__gatv2__rose_x__k20__aNone__gatv2_h__s7,gatv2_rq1_static,P0,yelp,gatv2,rose_x,7,"OutOfMemoryError: CUDA out of memory. Tried to allocate 948.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 474.00 MiB is free. Process 1586772 has 920.00 MiB memory in use. Process 1586759 has 862.00 MiB memory in use. Process 1738684 has 8.18 GiB memory in use. Process 1738686 has 8.27 GiB memory in use. Process 1738681 has 9.46 GiB memory in use. Process 1738685 has 8.27 GiB memory in use. Process 2043003 has 766.00 MiB memory in use. Process 2043302 has 712.00 MiB memory in use. Process 2043306 has 712.00 MiB memory in use. Process 2043308 has 712.00 MiB memory in use. Process 2043304 has 712.00 MiB memory in use. Process 2043307 has 712.00 MiB memory in use. Process 2043305 has 680.00 MiB memory in use. Process 2043299 has 712.00 MiB memory in use. Process 2043303 has 712.00 MiB memory in use. Process 2048136 has 6.63 GiB memory in use. Process 2048135 has 8.10 GiB memory in use. Process 2048137 has 9.62 GiB memory in use. Process 2048132 has 13.34 GiB memory in use. Including non-PyTorch memory, this process has 2.06 GiB memory in use. Process 2057120 has 9.47 GiB memory in use. Process 2057124 has 2.95 GiB memory in use. Of the allocated memory 216.56 MiB is allocated by PyTorch, and 965.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s1,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,1,"DGLError: [22:43:48] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7a52a72471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s2,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,2,"DGLError: [22:43:49] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7d83b5275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7d83b527838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7d83b50f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7d83b512e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7d83b52471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7d83b513fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7d83b5151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7d83b50da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7d83b441d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s3,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,3,"DGLError: [22:43:49] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7a52a72471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s4,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,4,"DGLError: [22:43:50] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7d83b5275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7d83b527838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7d83b50f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7d83b512e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7d83b52471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7d83b513fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7d83b5151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7d83b50da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7d83b441d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s5,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,5,"DGLError: [22:43:50] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7a52a72471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s6,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,6,"DGLError: [22:43:51] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7d83b5275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7d83b527838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7d83b50f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7d83b512e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7d83b52471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7d83b513fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7d83b5151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7d83b50da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7d83b441d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s7,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,7,"DGLError: [22:43:51] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7a52a72471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s8,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,8,"DGLError: [22:43:52] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7d83b5275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7d83b527838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7d83b50f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7d83b512e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7d83b52471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7d83b513fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7d83b5151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7d83b50da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7d83b441d747]
+
+"
+P0__tolokers__gatv2__rose_x__k20__aNone__gatv2_h__s0,gatv2_rq1_static,P0,tolokers,gatv2,rose_x,0,"DGLError: [22:43:52] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7d83b5294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, int>(int, int, DGLContext)+0x1ae) [0x7d83b529a23e]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x23d) [0x7d83b4b9da0d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7d83b525229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7d83b524164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7d83b51449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7d83b51515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7d83b50da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7d83b441d747]
+
+"
+P0__tfinance__gatv2__rose_x__k20__aNone__gatv2_h__s9,gatv2_rq1_static,P0,tfinance,gatv2,rose_x,9,"DGLError: [22:43:52] /opt/dgl/src/runtime/cuda/cuda_device_api.cc:117: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa75864) [0x7a52a7275864]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::CUDADeviceAPI::AllocDataSpace(DGLContext, unsigned long, unsigned long, DGLDataType)+0x20d) [0x7a52a727838d]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::Empty(std::vector<long, std::allocator<long> >, DGLDataType, DGLContext)+0x162) [0x7a52a70f4db2]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray::CopyTo(DGLContext const&) const+0xb6) [0x7a52a712e4e6]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0x210) [0x7a52a72471d0]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::CopyTo(std::shared_ptr<dgl::BaseHeteroGraph>, DGLContext const&)+0xf9) [0x7a52a713fd49]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x951fe4) [0x7a52a7151fe4]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"
+P0__tolokers__gatv2__rose_x__k20__aNone__gatv2_h__s2,gatv2_rq1_static,P0,tolokers,gatv2,rose_x,2,"DGLError: [22:43:52] /opt/dgl/src/array/cuda/array_op_impl.cu:325: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading: CUDA kernel launch error: out of memory
+Stack trace:
+  [bt] (0) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0xa94e14) [0x7a52a7294e14]
+  [bt] (1) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::runtime::NDArray dgl::aten::impl::Range<(DGLDeviceType)2, int>(int, int, DGLContext)+0x1ae) [0x7a52a729a23e]
+  [bt] (2) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::aten::Range(long, long, unsigned char, DGLContext)+0x23d) [0x7a52a6b9da0d]
+  [bt] (3) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::COO::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x8e) [0x7a52a725229e]
+  [bt] (4) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::UnitGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x9f) [0x7a52a724164f]
+  [bt] (5) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(dgl::HeteroGraph::Edges(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const+0x2c) [0x7a52a71449ac]
+  [bt] (6) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(+0x9515c2) [0x7a52a71515c2]
+  [bt] (7) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/libdgl.so(DGLFuncCall+0x4f) [0x7a52a70da93f]
+  [bt] (8) $CONDA_PREFIX/lib/python3.10/site-packages/dgl/_ffi/_cy3/core.cpython-310-x86_64-linux-gnu.so(+0x1d747) [0x7a52a641d747]
+
+"

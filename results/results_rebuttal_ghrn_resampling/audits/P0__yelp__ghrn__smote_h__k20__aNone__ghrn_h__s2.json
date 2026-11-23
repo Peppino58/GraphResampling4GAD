@@ -1,0 +1,63 @@
+{
+ "alpha": null,
+ "arm": "smote_h",
+ "best_epoch": 34,
+ "dataset": "yelp",
+ "epochs_run": 86,
+ "evaluation_scope": "test",
+ "graph_preprocessing": {
+  "del_ratio": 0.015,
+  "edges_deleted": 116098
+ },
+ "k_pos": 20,
+ "key": "P0__yelp__ghrn__smote_h__k20__aNone__ghrn_h__s2",
+ "learner": "ghrn",
+ "lr": 0.01,
+ "model": "ghrn",
+ "model_config": {
+  "dropout_rate": 0,
+  "h_feats": 32,
+  "in_feats": 32,
+  "mlp_layers": 2,
+  "num_layers": 2
+ },
+ "n_neg": 80,
+ "order": "ghrn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned BWGNN pre-MLP H (96 dimensions) on the GHRN-pruned graph",
+ "resampling": {
+  "effective": "smote",
+  "fallback_reason": null,
+  "requested": "smote",
+  "rows_added": 60
+ },
+ "resampling_events": [
+  {
+   "audit": {
+    "effective": "smote",
+    "fallback_reason": null,
+    "requested": "smote",
+    "rows_added": 60
+   },
+   "epoch": 0
+  }
+ ],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 2,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "dataset_default",
+ "split_hashes": {
+  "test_mask": "40dceb03f7b41148b21ec5078e30a1858c343e9f85b1045d72dd172772ef4c62",
+  "train_mask": "9475dfbf304771b8bfe87c0fef51f3c452f63bb51bdcdedf4b9044e926ae1427",
+  "val_mask": "0df935d175a952ceeb5adb5800ee46292746cc6e84e835e370a3cbb62e790453"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

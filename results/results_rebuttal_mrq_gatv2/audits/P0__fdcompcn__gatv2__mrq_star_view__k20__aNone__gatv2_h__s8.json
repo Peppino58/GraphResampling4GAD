@@ -1,0 +1,328 @@
+{
+ "alpha": null,
+ "arm": "mrq_star_view",
+ "best_epoch": 49,
+ "dataset": "fdcompcn",
+ "epochs_run": 101,
+ "evaluation_scope": "test",
+ "graph_preprocessing": null,
+ "k_pos": 20,
+ "key": "P0__fdcompcn__gatv2__mrq_star_view__k20__aNone__gatv2_h__s8",
+ "learner": "gatv2",
+ "lr": 0.01,
+ "model": "gatv2",
+ "model_config": {
+  "activation": "ELU",
+  "dropout_rate": 0.0,
+  "h_feats": 32,
+  "in_feats": 57,
+  "mlp_layers": 2,
+  "negative_slope": 0.2,
+  "num_heads": 4,
+  "num_layers": 2,
+  "residual": true,
+  "share_weights": false
+ },
+ "n_neg": 80,
+ "order": "gatv2_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "learned GATv2 pre-MLP H (32 dimensions)",
+ "resampling": {
+  "island_nodes": [
+   [
+    40
+   ],
+   [
+    191
+   ],
+   [
+    299,
+    2983
+   ],
+   [
+    534,
+    148
+   ],
+   [
+    951,
+    3717
+   ],
+   [
+    1052
+   ],
+   [
+    1161
+   ],
+   [
+    1191
+   ],
+   [
+    1239,
+    1895
+   ],
+   [
+    1321
+   ],
+   [
+    1692,
+    3277
+   ],
+   [
+    1751,
+    3788
+   ],
+   [
+    1895,
+    1239
+   ],
+   [
+    1906
+   ],
+   [
+    2239,
+    3788
+   ],
+   [
+    3136,
+    2077
+   ],
+   [
+    3166
+   ],
+   [
+    3460
+   ],
+   [
+    3842,
+    3891
+   ],
+   [
+    4382
+   ],
+   [
+    40
+   ],
+   [
+    191
+   ],
+   [
+    299,
+    2983
+   ],
+   [
+    534,
+    148
+   ],
+   [
+    951,
+    3717
+   ],
+   [
+    1052
+   ],
+   [
+    1161
+   ],
+   [
+    1191
+   ],
+   [
+    1239,
+    1895
+   ],
+   [
+    1321
+   ],
+   [
+    1692,
+    3277
+   ],
+   [
+    1751,
+    3788
+   ],
+   [
+    1895,
+    1239
+   ],
+   [
+    1906
+   ],
+   [
+    2239,
+    3788
+   ],
+   [
+    3136,
+    2077
+   ],
+   [
+    3166
+   ],
+   [
+    3460
+   ],
+   [
+    3842,
+    3891
+   ],
+   [
+    4382
+   ],
+   [
+    40
+   ],
+   [
+    191
+   ],
+   [
+    299,
+    2983
+   ],
+   [
+    534,
+    148
+   ],
+   [
+    951,
+    3717
+   ],
+   [
+    1052
+   ],
+   [
+    1161
+   ],
+   [
+    1191
+   ],
+   [
+    1239,
+    1895
+   ],
+   [
+    1321
+   ],
+   [
+    1692,
+    3277
+   ],
+   [
+    1751,
+    3788
+   ],
+   [
+    1895,
+    1239
+   ],
+   [
+    1906
+   ],
+   [
+    2239,
+    3788
+   ],
+   [
+    3136,
+    2077
+   ],
+   [
+    3166
+   ],
+   [
+    3460
+   ],
+   [
+    3842,
+    3891
+   ],
+   [
+    4382
+   ]
+  ],
+  "island_sizes": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1
+  ],
+  "loss_scope": "seed_only",
+  "rows_added": 60,
+  "view": "UniGAD MRQ one-hop star, deterministic"
+ },
+ "resampling_events": [],
+ "sampler_randomness": "same seed each epoch; geometry follows H",
+ "save_predictions": true,
+ "seed": 8,
+ "selection": "validation AUPRC only",
+ "self_loop_policy": "exactly_one",
+ "split_hashes": {
+  "test_mask": "9854f56d10763a64bcccfb9cfece7cb98c20662dd4ef8cf76447147c0c635122",
+  "train_mask": "20362dc0fda02af6ddb277a857c97b40c0c373e0c2c089e1c856b7e7ac1e698c",
+  "val_mask": "b865901e94d9c76a49295f5a38204b576bc21109bc6ec09977b5e99f033bec3a"
+ },
+ "train_config": {
+  "epochs": 200,
+  "metric": "AUPRC",
+  "patience": 50
+ }
+}

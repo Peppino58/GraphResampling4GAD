@@ -1,0 +1,67 @@
+{
+ "alpha": null,
+ "arm": "rose",
+ "best_epoch": 2,
+ "class_weight_pos": null,
+ "config_source": "upstream name.py PARAMETERS['weibo'] over main.py argparse defaults",
+ "curvature_init": {
+  "cneg": [
+   -0.0919472947716713,
+   -0.1129397451877594,
+   -0.10306721180677414,
+   -0.11118506640195847,
+   -0.09583812206983566,
+   -0.10811427980661392
+  ],
+  "cpos": [
+   0.11567726731300354,
+   0.09727499634027481,
+   0.09856966882944107,
+   0.08714338392019272,
+   0.11366640776395798,
+   0.10403119772672653
+  ]
+ },
+ "dataset": "weibo",
+ "epochs_run": 25,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__weibo__spacegnn__rose__k20__aNone__spacegnn_h__s3",
+ "learner": "spacegnn",
+ "model": "spacegnn",
+ "n_neg": 80,
+ "order": "spacegnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "spacegnn_h",
+ "resampling": "per 50-node batch, each tower pre-out_linear H, shared seed",
+ "resolved_config": {
+  "alpha": 0.5,
+  "batch_size": 50,
+  "beta": 1,
+  "config_source": "upstream name.py PARAMETERS['weibo'] over main.py argparse defaults",
+  "drop_rate": 0,
+  "hid_dim": 128,
+  "layer_num": 6,
+  "lr": 0.001,
+  "nepoch": 25,
+  "stdneg": 0.011343642441124013,
+  "stdpos": 0.018474337369372325,
+  "test_epoch": 25
+ },
+ "rows_added_per_tower_batch": [
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  28,
+  28
+ ],
+ "save_predictions": true,
+ "seed": 3,
+ "selection": "validation AUPRC only, every epoch"
+}

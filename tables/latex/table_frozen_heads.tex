@@ -1,0 +1,14 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{ROSE on frozen GNN embeddings} (\Scarce{20}). A BWGNN or GraphSAGE encoder is trained on the split and frozen; its head input replaces $\Phi$ for a retrained head. ROSE minus class weighting, AUPRC points, 95\% interval. Ref.: AUPRC $\times100$ of the class-weighted head over 17 datasets.}
+\label{tab:app-frozen}
+\begin{tabular}{llrll}\toprule
+Encoder & Head & Ref. & Organic (8) & Injected (9)\\\midrule
+BWGNN & XGBoost & $24.2$ & $+0.32$ $[-0.31,+0.97]$ & $\mathbf{+1.49}$ $[+0.27,+2.73]$\\
+ & Random forest & $28.5$ & $-0.16$ $[-0.68,+0.30]$ & $-0.71$ $[-1.84,+0.44]$\\
+ & MLP & $29.9$ & $-0.02$ $[-0.98,+0.89]$ & $-0.22$ $[-0.73,+0.14]$\\
+GraphSAGE & XGBoost & $16.6$ & $+0.37$ $[-0.16,+0.96]$ & $+0.57$ $[-0.43,+1.60]$\\
+ & Random forest & $21.1$ & $+0.07$ $[-0.66,+0.69]$ & $-0.95$ $[-1.97,+0.07]$\\
+ & MLP & $21.4$ & $-0.57$ $[-1.84,+0.19]$ & $+0.01$ $[-0.31,+0.32]$\\
+\bottomrule\end{tabular}
+\end{table}

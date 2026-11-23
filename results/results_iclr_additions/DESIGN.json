@@ -1,0 +1,185 @@
+{
+  "orders": [
+    {
+      "name": "iclr_rose_injected",
+      "priority": 1,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "xgb_rose200",
+          "arm": "rose"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": ""
+    },
+    {
+      "name": "iclr_local_methods",
+      "priority": 2,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "xgb_graphsmote_local",
+          "arm": "none"
+        },
+        {
+          "learner": "rf_graphsmote_local",
+          "arm": "none"
+        },
+        {
+          "learner": "xgb_goss_local",
+          "arm": "none"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": ""
+    },
+    {
+      "name": "iclr_mass_control",
+      "priority": 3,
+      "protocol": {
+        "name": "P0",
+        "kind": "limited",
+        "budgets": [
+          20
+        ],
+        "n_neg": 80,
+        "note": "primary \u2014 GADBench semi-supervised budget: 20 anomalies + 80 normals for training, a disjoint 20 + 80 for validation, the rest of the evaluable nodes for test"
+      },
+      "datasets": [
+        "reddit",
+        "weibo",
+        "amazon",
+        "yelp",
+        "tfinance",
+        "tolokers",
+        "questions",
+        "fdcompcn",
+        "cora",
+        "citeseer",
+        "blogcatalog",
+        "flickr",
+        "acm",
+        "pubmed",
+        "amazon_photo",
+        "amazon_computers",
+        "coauthor_cs"
+      ],
+      "cells": [
+        {
+          "learner": "new_residual",
+          "arm": "iclr_views_mass"
+        },
+        {
+          "learner": "new_residual",
+          "arm": "iclr_views_full"
+        }
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "alpha": null,
+      "representation": "phi",
+      "save_predictions": true,
+      "evaluation_scope": "test",
+      "note": ""
+    }
+  ],
+  "sources": {
+    "paper/final_run/run_iclr_additions.py": "aad27968c382013106aea196354213b9414fb4485c5679ad9d8584bbc49a586b",
+    "paper/final_run/runners.py": "7ff3f3d8d40d62254cc47b0456defa340fa5aeafae2db00d2efcfa22bfd0f9a3",
+    "paper/final_run/launcher.py": "c6cbd7a6b80227ca869788f46b1da0c32ee17f81a891cb53185a913206580616",
+    "models/detector.py": "6afe8ae0420b364d6f65ad4fb27b1b71a19f09166928448cd87d725d3a4b6676",
+    "models/new_residual.py": "6f4dce2b9a7d962fe4b0a9f0d85f3f42a88c7fd2cee7f0af6c63f2e3946fb880",
+    "samplers/smote.py": "1360fdfce6c8db110b9048817c5e8c0d669d94d7c9815c1d52b11c059b654fef"
+  },
+  "graphsmote": "Local topology-anchored interpolation; not a reproduction of published GraphSMOTE",
+  "goss": "Local normal-only gradient sampling: 30 warm-up trees then independent 100-tree refit",
+  "mass": "Same frozen allocation/views; class_mass (rho=.1) versus full source weights",
+  "graphens": "Absent from repository; TBC"
+}

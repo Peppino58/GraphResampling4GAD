@@ -1,0 +1,56 @@
+{
+ "alpha": null,
+ "arm": "none",
+ "best_epoch": 1,
+ "class_weight_pos": null,
+ "config_source": "upstream name.py PARAMETERS['reddit'] over main.py argparse defaults",
+ "curvature_init": {
+  "cneg": [
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612
+  ],
+  "cpos": [
+   0.11234835535287857,
+   0.08538895845413208,
+   0.13719172775745392,
+   0.08197180926799774,
+   0.0764412134885788
+  ]
+ },
+ "dataset": "reddit",
+ "epochs_run": 25,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__reddit__spacegnn__none__k20__aNone__spacegnn_h__s0",
+ "learner": "spacegnn",
+ "model": "spacegnn",
+ "n_neg": 80,
+ "order": "spacegnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "spacegnn_h",
+ "resampling": "per 50-node batch, each tower pre-out_linear H, shared seed",
+ "resolved_config": {
+  "alpha": 0,
+  "batch_size": 50,
+  "beta": 0,
+  "config_source": "upstream name.py PARAMETERS['reddit'] over main.py argparse defaults",
+  "drop_rate": 0.05,
+  "hid_dim": 128,
+  "layer_num": 5,
+  "lr": 0.001,
+  "nepoch": 25,
+  "stdneg": 0,
+  "stdpos": 0.01763774618976614,
+  "test_epoch": 25
+ },
+ "rows_added_per_tower_batch": [],
+ "save_predictions": true,
+ "seed": 0,
+ "selection": "validation AUPRC only, every epoch"
+}

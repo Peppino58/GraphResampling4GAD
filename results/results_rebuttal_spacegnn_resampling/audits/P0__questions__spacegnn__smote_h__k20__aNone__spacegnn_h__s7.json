@@ -1,0 +1,67 @@
+{
+ "alpha": null,
+ "arm": "smote_h",
+ "best_epoch": 7,
+ "class_weight_pos": null,
+ "config_source": "upstream name.py PARAMETERS['questions'] over main.py argparse defaults",
+ "curvature_init": {
+  "cneg": [
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612,
+   -0.10000000149011612
+  ],
+  "cpos": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612
+  ]
+ },
+ "dataset": "questions",
+ "epochs_run": 25,
+ "evaluation_scope": "test",
+ "k_pos": 20,
+ "key": "P0__questions__spacegnn__smote_h__k20__aNone__spacegnn_h__s7",
+ "learner": "spacegnn",
+ "model": "spacegnn",
+ "n_neg": 80,
+ "order": "spacegnn_rq1_static",
+ "pos_weight": "none",
+ "priority": 1,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "spacegnn_h",
+ "resampling": "per 50-node batch, each tower pre-out_linear H, shared seed",
+ "resolved_config": {
+  "alpha": 0.5,
+  "batch_size": 50,
+  "beta": 0.5,
+  "config_source": "upstream name.py PARAMETERS['questions'] over main.py argparse defaults",
+  "drop_rate": 0.1,
+  "hid_dim": 128,
+  "layer_num": 6,
+  "lr": 0.0001,
+  "nepoch": 25,
+  "stdneg": 0,
+  "stdpos": 0,
+  "test_epoch": 25
+ },
+ "rows_added_per_tower_batch": [
+  32,
+  32,
+  32,
+  28,
+  28,
+  28,
+  28,
+  28
+ ],
+ "save_predictions": true,
+ "seed": 7,
+ "selection": "validation AUPRC only, every epoch"
+}

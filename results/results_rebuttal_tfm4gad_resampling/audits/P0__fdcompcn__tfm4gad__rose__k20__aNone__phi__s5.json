@@ -1,0 +1,130 @@
+{
+ "alpha": null,
+ "arm": "rose",
+ "dataset": "fdcompcn",
+ "detector": "TFM4GADDetector",
+ "detector_audit": {
+  "backbone": "TabPFN-v2 classifier",
+  "best_epoch": null,
+  "checkpoint_sha256": "f65a35685aeef42e31b796d9bfa34e68d6fc780bc98e7bff7763802964cf435f",
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (fdcompcn has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "context": {
+   "effective": "rose",
+   "fallback_reason": null,
+   "k_eff": null,
+   "n_inferred_categorical": 9,
+   "n_pos_post": 80,
+   "n_rows_post": 160,
+   "n_rows_pre": 100,
+   "requested": "rose",
+   "resampler": "rose",
+   "shrinkage": 1.0
+  },
+  "epochs_run": 0,
+  "license": "README states Apache-2.0, no LICENSE file; weights: Prior Labs License 1.1 (Apache-2.0 + attribution)",
+  "max_features_per_estimator": null,
+  "n_estimators": 8,
+  "peak_gpu_mem_mb": 1729.71875,
+  "raw_dim": 57,
+  "resolved_config": {
+   "augmentation": {
+    "degree": {
+     "enable": true,
+     "log": true
+    },
+    "enable": true,
+    "laplacian_pe": {
+     "approx_method": "randomized_svd",
+     "approx_threshold": 100000,
+     "enable": true,
+     "k": 16
+    },
+    "neighbor": {
+     "agg": "mean",
+     "enable": true,
+     "num_layers": 2,
+     "sc": false,
+     "type": "bwgnn"
+    },
+    "pagerank": {
+     "alpha": 0.85,
+     "enable": true,
+     "log": true,
+     "max_iterations": 100,
+     "tol": 1e-06
+    }
+   },
+   "batch_size": 2048,
+   "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (fdcompcn has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+   "feat_trans": "no",
+   "model_ckpt": "tabpfn-v2-classifier.ckpt",
+   "n_anomalies": 20,
+   "pos_weight": "none",
+   "random_state": 3457,
+   "resampler": "rose"
+  },
+  "selection": "none (in-context, no epochs); validation scored for reporting",
+  "softmax_temperature": 0.9,
+  "table_dim": 189,
+  "table_time_s": 0.07583189010620117,
+  "tabpfn_version": "6.0.6",
+  "upstream": "github.com/Cloudy1225/TFM4GAD@4bb8a5147a8589fe775ea8aa610d0e5a18ab0614",
+  "wall_time_s": 5.9910430908203125,
+  "wide_table_subsampling": false
+ },
+ "evaluation_scope": "test",
+ "fit_time": 5.991617441177368,
+ "k_pos": 20,
+ "key": "P0__fdcompcn__tfm4gad__rose__k20__aNone__phi__s5",
+ "lane": "graph",
+ "learner": "tfm4gad",
+ "model_config": {
+  "augmentation": {
+   "degree": {
+    "enable": true,
+    "log": true
+   },
+   "enable": true,
+   "laplacian_pe": {
+    "approx_method": "randomized_svd",
+    "approx_threshold": 100000,
+    "enable": true,
+    "k": 16
+   },
+   "neighbor": {
+    "agg": "mean",
+    "enable": true,
+    "num_layers": 2,
+    "sc": false,
+    "type": "bwgnn"
+   },
+   "pagerank": {
+    "alpha": 0.85,
+    "enable": true,
+    "log": true,
+    "max_iterations": 100,
+    "tol": 1e-06
+   }
+  },
+  "batch_size": 2048,
+  "config_source": "declared transfer default: upstream icl.conf.yaml [default] block @4bb8a51 (fdcompcn has no entry upstream; the block upstream itself falls back to, fixed a priori)",
+  "feat_trans": "no",
+  "in_feats": 57,
+  "model_ckpt": "tabpfn-v2-classifier.ckpt",
+  "n_anomalies": 20,
+  "pos_weight": "none",
+  "random_state": 3457,
+  "resampler": "rose"
+ },
+ "n_neg": 80,
+ "order": "rb_tfm4gad_resampling",
+ "pos_weight": "none",
+ "priority": 2,
+ "protocol": "P0",
+ "protocol_kind": "limited",
+ "representation": "phi",
+ "save_predictions": true,
+ "seed": 5,
+ "seed_value": 3457,
+ "true_test_mask_hash": "sha256:19405a8ed2e1f218"
+}
