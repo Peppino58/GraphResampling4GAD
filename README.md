@@ -1,19 +1,15 @@
 # On the Effectiveness of Resampling for Supervised Graph Anomaly Detection
-
-Code, per-trial results and analysis scripts for the paper
-
-> Cyril Perosino, Rino Di Chiara and Hamida Seba. *On the Effectiveness of
-> Resampling for Supervised Graph Anomaly Detection.* arXiv preprint, 2026.
+[![arXiv](https://img.shields.io/badge/arXiv-2611.32598-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.32598)
+[![HAL](https://img.shields.io/badge/HAL-hal--05878908-273575)](https://hal.science/hal-05878908)
 
 The paper version corresponds to the tag `arxiv-v1` of this repository.
 
 The study measures resampling (ROS, ROSE, SMOTE, MGS, ADASYN, island views,
 GODM) under scarce labels on **8 organic and 9 injected node-anomaly
-benchmarks**, across three detector families: default and tuned tree ensembles
+benchmarks**, across three major detector families: tree ensembles
 on graph-aggregated features Φ = [X | PX | P²X], graph neural networks, and
 in-context tabular models (TabPFN-v2, TFM4GAD). All methods share the same
-labelled splits. The code separates allocation, transformation and training
-weight. The local GraphSMOTE-inspired and GOSS-inspired controls are not
+labelled splits.The local GraphSMOTE-inspired and GOSS-inspired controls are not
 implementations of the original published methods.
 
 `IMPLEMENTATION.md` holds the implementation details that Appendix C of the
@@ -63,7 +59,7 @@ python -m venv --system-site-packages .venv-tabpfn
 .venv-tabpfn/bin/pip install -r requirements-tabpfn.txt
 ```
 
-## Recompute the paper's numbers without training
+## Recompute the paper's numbers
 
 ```bash
 python -m analysis.reproduce
@@ -84,10 +80,6 @@ These commands read only `results/` and rewrite `tables/`:
   the paper's tables, to recompute values that had been computed without a
   script. In Table 31, the "Full" column pairs the archived ROSE runs in
   archive row order, which is how the printed intervals were obtained.
-
-Intervals are 95% hierarchical paired bootstrap intervals (20,000 replicates,
-seed 3407; `analysis/stats.py`): datasets are resampled, then seeds within
-each dataset. Gains are averaged over seeds, then over datasets.
 
 ## Paper-to-code map
 
@@ -312,12 +304,3 @@ License 1.1. Built with PriorLabs-TabPFN.
   they are not covered by the MIT licence, all rights in them remain with their
   authors, and they will be removed at their request. The APF port is not
   included; its per-trial results are.
-
-## Not included
-
-Datasets, feature and split caches, GODM checkpoints, per-node prediction
-arrays, manuscript sources and development tests are not part of this
-repository. Training regenerates the caches and predictions. GODM has 169 of 170
-successful primary trials per learner: Flickr seed 2 is excluded from both
-sides of its contrasts. Historical failures remain recorded in the
-`failures*.csv` files.
